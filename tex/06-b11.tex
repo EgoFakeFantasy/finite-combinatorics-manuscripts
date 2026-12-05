@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{06}{Seven-arrow bounds for \(B(11)\)}{Seven-arrow bounds for B(11)}{Seven-arrow bounds}
+\begin{summary}
+The threshold for a real sequence in \([0,1]\) to contain eleven indices with prescribed shrinking gaps lies strictly between \(2\uparrow^7 5\) and \(2\uparrow^7 7\). A nondecreasing rational construction gives the lower bound. For arbitrary real sequences, an online interval subdivision yields a four-slot process whose optimal stopping index has an explicit recurrence.
+\end{summary}
+
+\section{Statement and conventions}
+A good index list \(k_1<\cdots<k_r\) satisfies
+\[
+ |x_{k_{i+1}}-x_{k_i}|<k_{i-1}^{-2}\qquad(2\le i\le r-1).
+\]
+Indices start at one and are measured in the original sequence. The first two terms have unrestricted distance. \(B(r)\) is the least length forcing a good list of length \(r\) for every sequence in \([0,1]\). Friedman's Theorem 4.5 gives the earlier bound \(B(11)>2\uparrow\uparrow64\).
+
+Set \(A_r(n)=2\uparrow^r n\). Thus \(A_1(n)=2^n\), \(A_r(1)=2\), and \(A_r(n+1)=A_{r-1}(A_r(n))\) for \(r\ge2\). A superscript on a function denotes iteration. Put
+\[
+ c(t)=t^2+1,\qquad P_0(t)=t+1,\qquad P_{r+1}(t)=P_r^{\,c(t)}(t+1).
+\]
+\begin{theorem}
+\[
+ A_7(5)< B(11)\le P_7^4(12)<A_7(7).
+\]
+\end{theorem}
+
+\section{Separated rational blocks}
+Call a contiguous block \(r\)-bad if every good list within it has length at most \(r\). Suppose a block starts at global position \(s\) and is built of \(r\)-bad subblocks whose value intervals are pairwise at distance at least \(s^{-2}\). From its second term onward any good list stays in one subblock. Indeed every transition starting with that second term is constrained by an earlier index at least \(s\). Dropping the first index leaves a good list, so the block is \((r+1)\)-bad. In a width \(w\) interval starting at position \(u\), repeat each point \(a+j/u^2\), \(0\le j\le\lfloor wu^2\rfloor\), exactly \(q\) times. The resulting \((q+1)\)-bad block advances the position to \(u+q(\lfloor wu^2\rfloor+1)\).
+
+\paragraph{Building up the starting index.}
+For \(D\ge8\) use \(u\mapsto u+\lfloor u^2/D^2\rfloor+1\). Starting from \(u\ge D\), at most \(3D\) iterations reach \(8D^2\). At scale \(D2^h\) a step adds at least \(4^h\). At most \(\lceil D/2^h\rceil\) steps reach the next scale. Summing to \(h_0=\lceil\log_2(8D)\rceil\le D\) gives at most \(2D+h_0\) steps. Above \(D^2\) each step at least doubles the index.
+
+\begin{lemma}
+If \(r\ge3,\ D\ge1,\ t\ge\max(8D^2,8)\), any interval of width \(1/D^2\) supports a nondecreasing rational \(r\)-bad block starting at \(t\). The first index after this block is strictly greater than \(A_{r-2}(t+1)\).
+\end{lemma}
+\begin{proof}
+Place \(4t\) successive intervals of width \(t^{-2}\) separated by gaps \(t^{-2}\), starting at offsets \(2j/t^2\), \(0\le j<4t\). Their span \((8t-1)/t^2\) is strictly less than \(1/D^2\), so their common origin may be chosen rational within the available space. Use ordinary \(q=1\) blocks on the first \(3t\) intervals, reaching \(u\ge8t^2\) by the preceding estimate with \(D=t\). For \(r=3\) the remaining \(t\) ordinary blocks at least double each time, giving \(8t^2\,2^t>2^{t+1}\). For \(r\ge4\) use rank \(r-1\) on each remaining interval with width parameter \(t\). Each iteration gives \(u_{\rm new}>A_{r-3}(u+1)\). After \(t\) such steps the position exceeds \(A_{r-3}^{t}(2)=A_{r-2}(t+1)\). Separation gives the asserted rank.
+\end{proof}
+
+\section{An explicit bad sequence}
+Use a free first term \(x_1=0\). Starting at position 2, construct four 8-bad blocks in \(\{0\},[.25,.34],[.59,.67],[.92,1]\). Adjacent intervals are \(1/4\) apart. Their union in index order is 9-bad, and prepending one term still excludes a good list of length 11.
+
+The first block consists of eight zeros, leaving position 10. The second interval contains five subintervals \(J_j=[(25+2j)/100,(26+2j)/100]\), \(0\le j\le4\), each of width and separation \(1/100\). In \(J_0,J_1\) use \(q=6\), advancing \(10\to22\to52\). In \(J_2\) fit eleven intervals of width and separation \(1/52^2\), with span \(21/2704<1/100\). Use \(q=5\) inside each. Their successive end positions are
+\[
+ 62,\ 72,\ 82,\ 97,\ 117,\ 147,\ 187,\ 252,\ 372,\ 632,\ 1372.
+\]
+Thus \(J_2\) is 7-bad. The companion checks all 1,371 actual terms of this prefix. If \(L(i,j)\) is the best length ending in \(i<j\), take the maximum of 2 and \(1+L(h,i)\) over \(h<i\) with \(h^2|x_j-x_i|<1\). Exact rational computation gives maximum 10.
+
+Use the lemma with \(r=7,D=10\) in \(J_3,J_4\). The starting index is at least \(1372>800\). The next position \(t_1>A_5^2(4)=A_6(4)=A_7(3)\), and the five 7-bad blocks together are 8-bad. In each of the last two outer intervals use its leftmost subinterval of width \(1/16\) and take \(r=8,D=4\). The starting index exceeds 128. The final next position satisfies
+\(t_3>A_6^2(A_6(4))=A_7(5)\). The constructed bad sequence has length \(t_3-1\).
+
+\section{Four interval trees for an arbitrary sequence}
+Fix the first two indices of any sequence avoiding a good list of length 11. Set \(e=0\) if \(x_2=1\), and \(e=1\) otherwise. Then \(|y-x_2|<1\) for every \(y\ne e\). At most nine tail terms equal \(e\), since ten copies preceded by \(x_1\) would form a good list. Partition \([0,1]\setminus\{e\}\) into four consistently half-open intervals of width \(1/4\).
+
+On each interval build an online tree. When an empty node first receives a point at index \(i\), subdivide its interval into \(i^2+1\) equal half-open children. Subsequent points travel down to the first empty node that contains them. Along an occupied branch at indices \(k_1<\cdots<k_d\), the list \(1,2,k_1,\ldots,k_d\) is good. The first restricted distance is less than 1 by the choice of \(e\), the next is strictly less than \(1/4\) by half-openness. Later adjacent points are in one child interval formed at the preceding index \(k\), of width at most \(1/(k^2+1)<1/k^2\). Thus occupied depth is at most eight, with roots at depth one.
+
+Give a slot at depth \(d\) rank \(8-d\). Initially there are four rank-7 slots. The \(j\)th nonexceptional tail point has actual index at most \(11+j\). Use a virtual index starting at \(t=12\) and increasing by one per such point. A positive rank produces at most \(c(t)\) slots of the next lower rank, and rank zero produces none. For \(m\) processed points a real bad sequence has \(N+1\le12+m\).
+
+\section{The optimal final virtual index}
+For a finite multiset of slot ranks \(r_1\le\cdots\le r_q\), define
+\(\Psi(t)=P_{r_q}\cdots P_{r_1}(t)\). All \(P_r\) increase strictly in \(t\), are at least \(t+1\), and are nondecreasing in \(r\). Lexicographic descent of the rank counts ensures termination.
+
+For \(0\le s\le r\), \(P_sP_r(t)\le P_rP_s(t)\). To prove this, induct on \(r\), taking equality if \(r=s\). Otherwise move \(P_s\) through the \(c(t)\) copies of \(P_{r-1}\) by induction. Also
+\[
+ P_s(t+1)\le P_sP_{r-1}(t)\le P_{r-1}P_s(t).
+\]
+This bounds the left side by \(P_{r-1}^{c(t)+1}(P_s(t))\). Since \(c(P_s(t))\ge c(t)+1\), the latter is at most \(P_r(P_s(t))\).
+
+On choosing rank \(r>0\), let \(L\) denote the ordered lower ranks and \(R\) the remaining ranks at least \(r\). The old potential is \(RP_rL(t)\). The new one is at most \(RP_{r-1}^{c(t)}L(t+1)\), with new equal-rank factors placed after the low ranks. For nonempty \(L\) the exchange inequality gives
+\[
+ L(t+1)\le LP_{r-1}(t)\le P_{r-1}L(t),\qquad c(L(t))\ge c(t)+1.
+\]
+Thus the new potential is at most the old. For empty \(L\), full production gives equality. Consuming rank zero also preserves potential, and producing fewer children cannot increase it. Processing the least rank each time with full production therefore attains the initial potential as the final virtual index. Every prefix has current index bounded by its potential. This establishes \(N+1\le P_7^4(12)\) for the original sequence.
+
+\section{Comparing the recurrence with arrows}
+For \(t\ge16\), \(P_2(t)<A_1^3(t)\). Indeed \(P_1(z)=z^2+z+2\) and \(P_1(z)+1\le(z+1)^2\) for \(z\ge2\), so \(P_2(t)+1\le(t+2)^{2^{t^2+1}}\). Its double logarithm is at most \(t^2+1+\log_2\log_2(t+2)<2^t\).
+
+Inductively for \(r\ge3\) use \(P_{r-1}(u)\le A_{r-2}^3(u)\) and \(A_{r-2}^t(2)\ge t+1\) to obtain
+\[
+ P_r(t)\le A_{r-2}^{3(t^2+1)+t}(2)
+ = A_{r-1}(3t^2+t+4)\le A_{r-1}(4t^2)\le A_{r-1}^2(t).
+\]
+Here \(4t^2\le2^t\le A_{r-1}(t)\). For the final comparison put \(x_0=16,\ y_0=A_7(3)=A_6(4)\), and iterate \(x_{j+1}=P_7(x_j),\ y_{j+1}=A_6(y_j)\). Initially \(y_0\ge4x_0^2+1\). If this margin holds, \(x_{j+1}\le A_6(y_j-1)=z\) and \(y_{j+1}=A_5(z)\ge2^z\ge4z^2+1\), as \(z\ge16\). It follows that \(P_7^4(12)\le x_4<y_4=A_7(7)\).
+
+\sources
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt112201-167h1l6.pdf}{Harvey Friedman, \emph{Lecture Notes on Enormous Integers}, Theorems 4.3--4.5.}
+\cao{\S19.2}
+\companion{06-b11}
+\end{document}

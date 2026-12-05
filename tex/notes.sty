@@ -1,0 +1,36 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{notes}[2026/12/05 Finite combinatorics manuscripts]
+\RequirePackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,booktabs,array,tabularx}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{23374A}
+\definecolor{accent}{HTML}{235D65}
+\RequirePackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\paper}[4]{%
+  \hypersetup{pdftitle={#3},pdfsubject={Finite combinatorics manuscripts, number #1},pdflang={en}}%
+  \pagestyle{fancy}\fancyhf{}%
+  \fancyhead[L]{\small\itshape #4}\fancyhead[R]{\small #1}%
+  \fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.2pt}%
+  \thispagestyle{plain}%
+  \noindent{\small\sffamily\color{accent} FINITE COMBINATORICS\quad / \quad MANUSCRIPT #1}\par
+  \vspace{6pt}\noindent{\raggedright\hyphenpenalty=10000\LARGE\bfseries\color{ink}#2\par}
+  \vspace{5pt}\noindent{\color{accent}\rule{\linewidth}{0.65pt}}\par\vspace{3pt}%
+}
+\newenvironment{summary}{\small\noindent\textbf{Abstract.}\ }{\par\normalsize\vspace{3pt}}
+\newcommand{\sourceentry}[2]{\par\noindent\hangindent=1em \href{#1}{#2}\par}
+\newcommand{\sources}{\section*{Sources and supporting material}}
+\newcommand{\companion}[1]{\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/blob/main/code/#1.py}{Python companion for this manuscript.}}
+\newcommand{\cao}[1]{\sourceentry{https://github.com/ZhiqiuCao/Googology}{Zhiqiu Cao, \emph{Googology} (Chinese), 30 August 2026, #1.}}
+\newcommand{\tbl}[1]{\begin{center}\small\renewcommand{\arraystretch}{1.12}#1\end{center}}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\raggedbottom

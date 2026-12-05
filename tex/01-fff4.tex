@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{01}{Extremal bad sequences for \(\mathrm{FFF}(4)\)}{Extremal bad sequences for FFF(4)}{Extremal bad tree sequences}
+\begin{summary}
+With exactly \(i+3\) vertices at position \(i\), the longest bad sequences of unlabelled rooted trees have 16 terms. We give an explicit witness and classify all 16 extremal sequences by a finite search. Allowing fewer vertices at each position leads to a different function. An explicit family then gives the lower bound \(3\cdot2^{48}-8\).
+\end{summary}
+
+\section{Two size conventions}
+All trees are finite, nonempty, unlabelled, rooted and unordered. An embedding \(T\preceq U\) is an injection preserving the meet (lowest common ancestor) of every pair. The root may move. A sequence is bad if \(T_i\not\preceq T_j\) for every \(i<j\). Write \(E(c)\) for its maximum length with \(|T_i|=i+c-1\) and \(A(c)\) for the maximum with \(|T_i|\le i+c-1\). The distinction occurs in Friedman's discussion of FFF. The second convention gives \(A(4)=\mathrm{tree}(3)\) in Giroux's indexing.
+\begin{theorem}
+\(E(4)=16\), with exactly 16 extremal sequences up to termwise rooted isomorphism. Moreover \(A(4)\ge 3\cdot2^{48}-8=844{,}424{,}930{,}131{,}960\).
+\end{theorem}
+
+\section{Trees and embedding tests}
+\(P_n\) is the chain on \(n\) vertices rooted at an end, and \(S_k\) is a root with \(k\) leaves. The tree \(Y(s;a,b)\) has a stem of \(s\) edges followed by two arms of \(1\le a\le b\) edges. In \(D(a;b,c)\) one root branch is a path of \(a\) edges, and the other child branches immediately into arms of \(b,c\) edges. In \(Q(a,b;c,d)\) both children branch immediately, with the four indicated arm lengths. In \(B(t,k)\) a stem of \(t\) edges ends at a star with \(k\ge2\) leaves. Their sizes are \(1+s+a+b,\ 2+a+b+c,\ 3+a+b+c+d,\ 1+t+k\), respectively.
+
+If \(A_i\) and \(B_j\) are the subtrees at the children of the roots of \(A,B\), then \(A\preceq B\) if \(A\preceq B_j\) for some \(j\), or if one can inject the \(A_i\)'s into distinct \(B_j\)'s admitting the corresponding embeddings. Indeed, when the source root maps to the target root, meet preservation separates the child branches. Conversely these embeddings can be joined at the root. The empty family of children accounts for a singleton.
+
+An independent test uses pruning. Delete nonroot leaves and suppress unary vertices, including a unary root. Given an embedding, prune off branches disjoint from the paths to image vertices. A remaining nonimage branching vertex would be the meet of two image vertices, an impossibility. Suppressing the remaining unary nonimage vertices recovers the source. Conversely each move preserves meets. In particular, avoidance is downward closed. Starting at a singleton, adding a leaf in every possible position and discarding forbidden or duplicate canonical shapes generates every avoiding tree. Deleting a leaf from any nonsingleton avoiding tree proves this by induction.
+
+\section{A sequence of length sixteen}
+The following sequence has sizes \(4,5,\ldots,19\), in reading order by rows.
+\[
+\begin{array}{llll}
+S_3 &Y(2;1,1)&Y(1;2,2)&Q(1,1;1,1)\\
+D(1;1,4)&D(3;1,3)&D(5;1,2)&D(7;1,1)\\
+Y(1;1,9)&Y(0;6,6)&Y(0;5,8)&Y(0;4,10)\\
+Y(0;3,12)&Y(0;2,14)&Y(0;1,16)&P_{19}
+\end{array}
+\]
+After the first term all trees are binary. After the second, no branching vertex has depth at least two. After the third, each nonroot fork has an arm of length one. After the fourth, at most two vertices branch. For terms 5 through 8 the two branching vertices must map in ancestor order. An embedding would require both \(a\) and \(c\) to be nondecreasing, but \(c\) decreases. Later trees have fewer forks. Term 9 requires a fork of positive depth. Terms 10 through 15 have strictly decreasing shorter arms, and the final path accepts no fork.
+
+\section{Excluding the three nonstar starts}
+The four possible first terms are \(P_4,Y(1;1,1),Y(0;1,2),S_3\). After \(P_4\) the remaining trees have height at most two edges, so their root subtrees are stars. Record the sizes of those subtrees in descending order. After \(Y(1;1,1)\) branching is possible only at the root, and we record the descending arm lengths instead. Both records are partitions of \(|T|-1\). Coordinatewise embedding, with sufficient target length, implies tree embedding. Enumerating partitions of weights \(4,5,\ldots\) and appending each partition accepting none of its predecessors gives the following complete counts.
+\tbl{\begin{tabular}{lrrrrrrrr}\toprule
+Final weight & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\\midrule
+Bad prefixes & 5 & 23 & 92 & 198 & 198 & 88 & 12 & 0 \\
+\bottomrule\end{tabular}}
+Thus either start yields length at most eight. One attaining sequence starts with the initial term and continues with the records
+\[
+ (4),\quad(3,2),\quad(3,1^3),\quad(2,2,2,1),\quad(2,2,1^4),\quad(2,1^7),\quad(1^{10}).
+\]
+Here \(1^r\) means \(r\) parts equal to one. In the height-two case each of the first six recorded trees uses both levels, forcing a root-to-root embedding in any later tree. In the arm case the coordinate test is exact for these comparisons.
+
+After \(Y(0;1,2)\), every child of every branching vertex is a leaf. The survivors are paths and the \(B(t,k)\)'s, ordered in the latter family coordinatewise. Increasing sizes make them an antichain. If term 2 is \(B(t,k)\), then \(t+k=4\). In coordinates \((t,k-2)=(a,b)\), each later incomparable point uses a smaller first or second coordinate. Each specific coordinate value can occur at most once, giving at most \(1+a+b=3\) brooms. If term 2 is \(P_5\), later brooms have \(t\le2\), again giving at most three. At most one path occurs. The bound five is attained by the initial tree followed by \(B(2,2),B(1,4),B(0,6),P_8\).
+
+\section{Exhausting the star start}
+After \(S_3\), all trees are binary. For each of the six possible five-vertex second trees, generate the domain of avoiding trees at sizes \(6,\ldots,L+3\). A length-\(L\) sequence exists precisely when one choice at each size avoids all earlier choices. Precompute the binary compatibility relation by root-branch matching. Branch on an unassigned domain of smallest cardinality and intersect every other domain with the chosen candidate's compatible set. An empty domain contributes zero and a complete assignment one. Summing every branch counts each full sequence once. Identical residual domains have identical continuation counts and may be cached.
+
+\tbl{\begin{tabular}{lrrrr}\toprule
+Second tree & Maximum $m$ & $m+1$ solutions & States & $m$ solutions \\\midrule
+$P_5$ & 6 & 0 & 5 & 18 \\
+$Y(2;1,1)$ & 16 & 0 & 2463 & 16 \\
+$Y(1;1,2)$ & 11 & 0 & 199 & 14 \\
+$Y(0;1,3)$ & 8 & 0 & 34 & 4 \\
+$D(1;1,1)$ & 14 & 0 & 2283 & 24 \\
+$Y(0;2,2)$ & 15 & 0 & below & 1536 \\
+\bottomrule\end{tabular}}
+For the last row, avoiding \(Y(0;2,2)\) allows at most one nonleaf child per vertex. The six-vertex third terms have zero, one or two forks, with \(1,4,3\) choices, respectively. Here parentheses enclose the sorted children of each vertex. The search is repeated after fixing the third tree.
+\tbl{\begin{tabular}{lrrrr}\toprule
+Third term & Maximum $m$ & $m+1$ solutions & States & $m$ solutions \\\midrule
+\texttt{(()(()(())))} & 15 & 0 & 4285 & 512 \\
+\texttt{(()((()())))} & 15 & 0 & 4247 & 512 \\
+\texttt{(()(((()))))} & 11 & 0 & 56 & 4 \\
+\texttt{((()(()())))} & 15 & 0 & 4285 & 512 \\
+\texttt{((()((()))))} & 11 & 0 & 57 & 14 \\
+\texttt{(((()(()))))} & 11 & 0 & 57 & 14 \\
+\texttt{((((()()))))} & 11 & 0 & 56 & 4 \\
+\texttt{(((((())))))} & 5 & 0 & 1 & 12 \\
+\bottomrule\end{tabular}}
+All six branches exclude length 17. Together with the other three first trees this gives \(E(4)\le16\).
+
+\section{All sixteen extremal sequences}
+Only \(S_3,Y(2;1,1)\) can start a sequence of length 16. Positions 1--4 and 10--16 agree with the displayed witness. The five middle positions are as follows.
+\tbl{\begin{tabular}{rlllll}\toprule
+No. & $T_5$ & $T_6$ & $T_7$ & $T_8$ & $T_9$ \\\midrule
+1 & $D(1;1,4)$ & $D(3;1,3)$ & $D(5;1,2)$ & $Y(1;1,8)$ & $D(8;1,1)$ \\
+2 & $D(1;1,4)$ & $D(3;1,3)$ & $D(5;1,2)$ & $D(7;1,1)$ & $Y(1;1,9)$ \\
+3 & $D(1;1,4)$ & $Y(1;1,6)$ & $D(4;1,3)$ & $D(6;1,2)$ & $D(8;1,1)$ \\
+4 & $D(1;1,4)$ & $D(3;1,3)$ & $Y(1;1,7)$ & $D(6;1,2)$ & $D(8;1,1)$ \\
+5 & $D(2;1,3)$ & $D(4;1,2)$ & $D(1;1,6)$ & $Y(1;1,8)$ & $D(8;1,1)$ \\
+6 & $D(2;1,3)$ & $D(4;1,2)$ & $D(1;1,6)$ & $D(7;1,1)$ & $Y(1;1,9)$ \\
+7 & $D(2;1,3)$ & $D(4;1,2)$ & $D(6;1,1)$ & $D(1;1,7)$ & $Y(1;1,9)$ \\
+8 & $D(2;1,3)$ & $D(1;1,5)$ & $D(5;1,2)$ & $Y(1;1,8)$ & $D(8;1,1)$ \\
+9 & $D(2;1,3)$ & $D(1;1,5)$ & $D(5;1,2)$ & $D(7;1,1)$ & $Y(1;1,9)$ \\
+10 & $D(2;1,3)$ & $D(1;1,5)$ & $Y(1;1,7)$ & $D(6;1,2)$ & $D(8;1,1)$ \\
+11 & $D(4;1,1)$ & $D(3;1,3)$ & $D(2;1,5)$ & $D(1;1,7)$ & $Y(1;1,9)$ \\
+12 & $D(3;1,2)$ & $D(2;1,4)$ & $D(1;1,6)$ & $Y(1;1,8)$ & $D(8;1,1)$ \\
+13 & $D(3;1,2)$ & $D(2;1,4)$ & $D(1;1,6)$ & $D(7;1,1)$ & $Y(1;1,9)$ \\
+14 & $D(3;1,2)$ & $D(5;1,1)$ & $D(2;1,5)$ & $D(1;1,7)$ & $Y(1;1,9)$ \\
+15 & $D(3;1,2)$ & $D(2;1,4)$ & $D(6;1,1)$ & $D(1;1,7)$ & $Y(1;1,9)$ \\
+16 & $Y(1;1,5)$ & $D(2;1,4)$ & $D(4;1,3)$ & $D(6;1,2)$ & $D(8;1,1)$ \\
+\bottomrule\end{tabular}}
+The search counts 16 completions. The pruning test checks all \(16\binom{16}{2}=1{,}920\) ordered comparisons in these witnesses. For trees up to six vertices the companion also compares the recursive test with direct meet-preserving injections on 936 size-compatible ordered pairs.
+
+\section{When the size bound is an inequality}
+For comparison \(E(1),E(2),E(3)=1,1,2\) and \(A(1),A(2),A(3)=1,2,5\). For \(c=3\) a three-vertex chain or fork leaves just stars or paths. Under an upper bound their sizes can decrease from four to one. Under equality only one further term is possible. A shorter first tree yields no larger maximum.
+
+To recover Giroux's lower bound for \(A(4)\), start with \(S_3,D(1;1,1)\). Use only single-fork \(Y\)-trees, followed by paths. For \(Y\)-trees the stem and the two sorted arms compare coordinatewise. Fix a stem \(s\) and start index \(t\) with \(1+s+2x=t+3\). For \(a=x,x-1,\ldots,1\), start a row at its current global index \(u\), outputting \(b=u+2-s-a\) down to \(a\). Each size respects its allowance. Within rows \(b\) decreases, and across rows \(a\) decreases. The first row length is one and consecutive lengths satisfy \(\ell'=2\ell+2\). The block length is \(L(x)=3(2^x-1)-2x\). Across blocks the stem decreases.
+\tbl{\begin{tabular}{rrrrl}\toprule
+Stem $s$ & Start $t$ & Arm $x$ & Length & Next index \\\midrule
+3 & 3 & 1 & 1 & 4 \\
+2 & 4 & 2 & 5 & 9 \\
+1 & 9 & 5 & 83 & 92 \\
+0 & 92 & 47 & $3\cdot2^{47}-97$ & $N=3\cdot2^{47}-5$ \\
+\bottomrule\end{tabular}}
+Finally take \(P_{N+3},P_{N+2},\ldots,P_1\). Earlier terms have forks and paths decrease in size. The length is \((N-1)+(N+3)=3\cdot2^{48}-8\).
+
+\sources
+\sourceentry{https://fomarchive.ugent.be/2006-June/010627.html}{Harvey Friedman, \emph{Integer Thresholds in FFF}, FOM 289 (2006).}
+\sourceentry{https://arxiv.org/html/2601.19658v1}{Mark Giroux, \emph{A Lower Bound for Kruskal's Weak Tree Function}, arXiv:2601.19658v1 (2026), Theorem 8.}
+\companion{01-fff4}
+\end{document}

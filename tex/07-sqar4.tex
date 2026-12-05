@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{07}{Bad sequences of words over four letters}{Bad sequences of words over four letters}{Bad sequences of words}
+\begin{summary}
+We bound \(\operatorname{sqar}(4)\), the maximum length of a bad sequence of words over four letters with the \(i\)th word of length at most \(i\). The lower construction arranges binary words by the exact number of occurrences of one letter. The upper bound combines finite automata for the first four or five words with a recurrence on products of subsequence orders.
+\end{summary}
+
+\section{The bounds}
+Use the scattered-subsequence order \(\sqsubseteq\) on words over \(\{1,2,3,4\}\). A bad sequence has \(w_i\not\sqsubseteq w_j\) for every \(i<j\). The empty word is allowed and must be last if present. Higman's lemma and finite branching give a maximum length under \(|w_i|\le i\).
+
+Put \(g(x)=3\uparrow^x3,\ G(n)=g^n(4)\). Superscripts on maps denote iteration. Define \(F_1(s)=2s+2,\ F_{d+1}(s)=F_d^{s+1}(0)\). Start at \(t=34\) and, in order \(k=29,\ldots,0\), replace \(t\) by \(k+2+F_{k+1}(t-k-3)\). Write \(I_*\) for the final value and \(L_*=I_*-10\). For the upper bound put
+\[
+\begin{gathered}
+ h(x)=(x+2)^4,\quad U_0(x)=x,\quad U_{q+1}(x)=(h\circ U_q)^{x+1}(x),\\
+ R(x)=h(U_x(x)),\quad J(x)=R^{x+1}(x),\quad W(x)=J(h(x)),\quad P=R^4(18).
+\end{gathered}
+\]
+\begin{theorem}
+\(g(G(G(L_*)))<\operatorname{sqar}(4)\le W^2(P)-1\), where
+\(2\uparrow^{29}4<L_*<2\uparrow^{29}11\).
+\end{theorem}
+
+\section{A prefix protecting the later blocks}
+Take the first ten words, in order, to be
+\[
+ 4,\ 33,\ 322,\ 3112,\ 31211,\ 223121,\ 2113121,\
+ 11213121,\ 1213121,\ 213121 .
+\]
+For \(11\le i\le17\) take \(1^{17-i}23121\), and for \(18\le i\le32\) take \(1^{32-i}3121\). The first two forbid 4 and a second 3. With a unique 3 write a word as \(u3v\). Embedding factors into the two binary subsequence comparisons on \(u,v\). At positions 3--5 the right factors \(22,112,1211\) are incomparable and do not embed in the later \(121\). At 6--17 the left factors are \(22,211,1121,121,21,1^62,\ldots,2\). Successive exclusions use the number of 2s, then of 1s after a 2, then of 1s before it. The remaining left factors are decreasing powers of 1. Lengths satisfy the index bounds, and there are 496 early-to-late comparisons in the prefix.
+
+All the right factors so far contain \(22,112\), or \(121\). The future right factors \(12,21^b,1^d\) avoid all three. At position 33 take \(2^{30}312\). This prohibits later left factors with at least thirty 2s when the right factor is \(12\).
+
+\section{Exact lengths of binary blocks}
+A binary word with exactly \(k\) twos has the unique form \(1^{a_0}2\cdots2\,1^{a_k}\). Within this layer, embedding is coordinatewise comparison. Set \(d=k+1\) and let \(s\) be the current allowance for the sum of the coordinates, increasing by one per output. In dimension one output \(s,\ldots,0\). In dimension \(d>1\) decrease the first coordinate from \(s\) to zero, recursively listing the remaining \(d-1\) coordinates under their current allowance. Strict lexicographic decrease proves badness. The final free allowance is \(F_d(s)-1\). Indeed, for \(d=1\) it is \(2s+1\). At higher dimension the first tail starts with zero, and a tail starting at \(b\) finishes at \(F_{d-1}(b)-1\). Decreasing the first coordinate adds one back for the next tail. There are \(s+1\) tails in all.
+
+With fixed marker length \(c\), the next position after the block is therefore
+\[
+ t'=c+k+F_{k+1}(t-c-k)-1.
+\]
+Use marker \(312\) and all layers \(k=29,\ldots,0\). Between layers the number of 2s in the left factor decreases. These blocks yield exactly the recursion defining \(I_*\).
+
+\subsection*{The seed size in arrow notation}
+Write \(A_r(n)=2\uparrow^r n\), so \(A_{r+1}(n+1)=A_r(A_{r+1}(n))\). For \(d\ge2,s\ge0\),
+\[
+ A_{d-1}(s+1)\le F_d(s)\le A_{d-1}(2s+2).
+\]
+For \(d=2\) use \(F_2(s)=2^{s+2}-2\). In the lower induction the first iterate is 2, followed by \(s\) applications dominating \(A_{d-1}\). In the upper induction, if iterate \(j\ge1\) is \(y\le B=A_d(2j)\), then \(2y+2\le A_{d-1}(B)\) since \(B\ge4\). The next iterate is at most \(A_d(2j+2)\).
+
+Double induction on \(r,n\) gives \(3\uparrow^r n\le A_r(2n)\). At rank one use \(3^n\le4^n\). At a higher rank, from \(3\uparrow^r n\le B=A_r(2n)\), the next value is at most \(A_{r-1}(2B)\le A_{r-1}(A_r(2n+1))=A_r(2n+2)\). Consequently \(F_{z+2}(3)\ge A_{z+1}(4)>A_z(6)\ge g(z)\) for \(z\ge4\), since \(A_{z+1}(3)=A_z(4)\ge16\). Also \(g(z)>2z+20\), using \(A_z(3)\ge2^{z+2}\).
+
+After the first two layers \(t=30+F_{29}(F_{30}(2))\ge30+A_{29}(4)\). For the upper estimate set \(A=A_{29}\). The first layer gives \(t\le31+A(6)<A(7)\), and the second gives \(t\le30+A_{28}(2A(7)+2)<A(10)\). Each of the 28 remaining updates at \(t\le B\), \(B\ge100\), is at most \(29+A_{27}(2B+2)\le A_{27}^3(B)\), including the linear final case. With \(B_0=A(10)\), their result is at most \(A_{27}^{84}(B_0)\le A_{28}(B_0)=A(11)\), since \(A_{28}(B_0-84)\ge B_0\). Subtracting ten gives the stated bounds for \(L_*\).
+
+\subsection*{Two further iterations and a final block}
+For marker length \(c\), set \(z=t-c-4\ge4\), and choose \(k=z+1,s=3\). If the next marker length \(c'\le c\), then \(z'=t'-c'-4\ge z+F_{z+2}(3)-4>g(z)\). First use the right factors \(21^b\), \(b=L_*,\ldots,0\). The marker includes the separating 3. Initially \(z=4\), and after \(L_*+1\) blocks the position \(J_*>G(L_*+1)+6\). Right factors decrease within the group and exclude the earlier \(12\). Next use \(1^d\) for \(d=G(L_*)+2,\ldots,0\). The initial \(z=J_*-d-5>G(L_*+1)-G(L_*)-1\ge4\). These right factors exclude all earlier factors containing 2. After this group \(K_*>G(G(L_*)+3)+5\). Finally drop the 3 and use a binary block with \(c=0\) and \(z=K_*-4>G(G(L_*))\). All earlier words contain 3 or 4. The last occupied index exceeds \(g(G(G(L_*)))\).
+
+\section{Residual orders and a budget}
+Let \(B\) denote the binary-word subsequence order. A type \((p,q)\) is one copy of \(B^p\times\N^q\). Different copies are incomparable. We need only an order-reflecting encoding, so a comparison of encodings must imply an embedding of original words.
+
+Words avoiding a fixed nonempty binary word \(a_1\ldots a_\ell\) have a greedy factorization \(v_0a_1v_1\cdots a_jv_j\) with \(j<\ell\), where \(v_i\) uses only the letter other than \(a_{i+1}\). Tag by \(j\) and record the \(j+1\) run lengths. Coordinatewise comparison implies subsequence embedding. An empty forbidden word leaves no survivors. On consuming a point of a type, assign each later point in its copy to its first failed coordinate. A natural-number coordinate of value \(a\) gives \(a\) copies of \((p,q-1)\) by its smaller value. A binary coordinate of length \(\ell\) gives \((p-1,q+j)\) for \(1\le j\le\ell\). Other copies persist. Sizes within encodings are bounded by the global word-length allowance \(t\). Types created are lexicographically smaller.
+
+With current index \(t\), use budget \(b=t+\sum(1+p+q)\) over all copies. A replacement creates at most \((p+q)t\le b^2\) copies of weight at most \(2b+1\), while \(t\) increases by one. Hence \(b'\le b+1+b^2(2b+1)\le h(b)\).
+
+\section{Automata for the residual language}
+An empty word stops play. Otherwise rename the first letter 4, and normalize the second word to \(u=1,11\) or \(12\). Enumerate all nonempty third and fourth words \(v,w\) of lengths at most 3 and 4 over \(123\), retaining precisely the bad prefixes. For forbidden words \(p_1,\ldots,p_r\), an automaton records the greedily matched prefix length of each. On reading a letter, advance all coordinates awaiting that letter and reject upon completing any forbidden word. All other states accept. The self-loop alphabet at each accepting state has at most two letters, and each other transition strictly increases at least one coordinate. Thus the accepting language is a finite union of expressions
+\[
+ A_0^*c_1 A_1^*\cdots c_\ell A_\ell^* .
+\]
+A two-letter star contributes \(B\), a one-letter star contributes \(\N\), and a fixed connector contributes no coordinate. Tag by an expression and choose a factorization. Comparing its factors gives an embedding of the whole word.
+
+The companion simplifies covers by absorbing adjacent contained stars or letters and dropping included expressions. It separately verifies each proposed cover by exploring the product of the greedy automaton with the subset automaton of the union of expressions. A reachable state accepted only by the former would be an uncovered word of some length. Exhaustion therefore covers words of every length.
+
+There are 4,056 fourth-position triples. Their covers have \(p\le1\), with \(q\le1\) for \(p=1\) and \(q\le6\) for \(p=0\). Write \(H\) for the number of \((1,1)\) copies and \(l\) for the number of \((1,0)\) copies. For the 56 triples with \(H=3\), enumerate a fifth word of length at most five, giving 8,736 quadruples. Their covers obey the same type bounds.
+\tbl{\begin{tabular}{lrrrr}\toprule
+Maximum initial budget & \(H=0\)&\(H=1\)&\(H=2\)&\(H=3\)\\\midrule
+After four words &194&27&20&16\\
+After the selected fifth words &202&42&21&---\\\bottomrule
+\end{tabular}}
+Among the resulting \(H=2\) cases, \((l,b)\) is dominated by \((3,18),(2,19)\), or \((1,21)\). The two product traversals visit 60,687 and 333,287 reachable states. A sequence ending before this classification has length at most five.
+
+\newpage
+\section{Bounding the rest of the sequence}
+A segment operating only on pure types \((0,j)\), \(j\le q\), from budget \(b\le x\), ends with budget at most \(U_q(x)\). For \(q=0\) a trivial copy is consumed and the budget stays fixed. At dimension \(q+1\) at most \(x\) top-dimensional initial copies can be consumed, separated by at most \(x+1\) lower-dimensional segments. Bounding these by \(U_q\) and each intervening step by \(h\) gives the recurrence, including an extra final \(h\). Inactive higher types can be carried in the budget.
+
+A pure segment has dimension at most its initial budget. If one may also consume \(l\) copies of \(B\), but no \(B\times\N\), the \(B\) copies never regenerate. At most \(l+1\) pure segments interleave with them. The budget is at most \(R^{l+1}(x)\le J(x)\). All these functions are monotone. Each consumption of \(B\times\N\) followed by a low segment costs at most \(W=J\circ h\). No such step creates another top copy.
+
+For \(H=2\) the initial low segment ends below or at \(R^4(18),R^3(19)\), or \(R^2(21)\), each at most \(P\) because \(R(18)>21\). Two top steps give \(W^2(P)\). For \(H=1\) use \(W(J(42))\le W^2(P)\), and for \(H=0\) use \(J(202)\le W(P)\). The next position \(m+1\) never exceeds the final budget. This proves the upper bound.
+
+\sources
+\cao{\S19.23, Definition 19.26}
+\sourceentry{https://arxiv.org/abs/1103.4399}{Sylvain Schmitz and Philippe Schnoebelen, \emph{Multiply-Recursive Upper Bounds with Higman's Lemma} (2011).}
+\companion{07-sqar4}
+\end{document}

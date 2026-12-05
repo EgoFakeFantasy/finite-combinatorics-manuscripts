@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{03}{Strong-gap embeddings on two labels}{Strong-gap embeddings on two labels}{Strong-gap embeddings}
+\begin{summary}
+A bad sequence of two-labelled rooted trees has at most nine terms when its \(i\)th tree has at most \(i\) vertices. We classify all possible continuations after the first two terms. The classification gives both length-nine sequences, a generating polynomial for the 134 nonempty bad sequences, and the distribution of the 67 sequences that cannot be extended.
+\end{summary}
+
+\section{The order on labelled trees}
+Trees are finite, nonempty, rooted, and unordered. Each vertex has label \(1\) or \(2\). Write \(x\wedge y\) for the lowest common ancestor of two vertices. A strong-gap embedding \(f:A\to B\) is an injection preserving meets and labels, subject to two path conditions. For every edge \(x\to y\) of \(A\), all vertices on \((f(x),f(y)]\) have label at least the label of \(y\). All vertices from the root of \(B\) through \(f(\operatorname{root} A)\), including both ends, have label at least the label of the root of \(A\). Thus the image root may occur inside \(B\). Write \(A\preceq_s B\) for existence of such an embedding.
+
+A sequence \(T_1,\ldots,T_m\) is bad if \(|T_i|\le i\) and \(T_i\not\preceq_s T_j\) whenever \(i<j\). We count sequences up to a label-preserving rooted isomorphism at each position. The maximum length is \(\operatorname{sgap}(2)\).
+\begin{theorem}
+\(\operatorname{sgap}(2)=9\). Exactly two sequences have this length. There are 134 nonempty bad sequences in total, of which 67 are maximal under extension.
+\end{theorem}
+
+\subsection*{A deletion test for the gap convention}
+An equivalent way to obtain \(A\) from \(B\) is to prune nonroot leaves and suppress vertices \(v\) with one child \(w\), including a unary root, whenever \(\ell(v)\ge\ell(w)\). Indeed, keep the path to the image root and the paths representing source edges. Prune all other branches. Each remaining branching vertex is the meet of two image vertices and is therefore in the image. On each intervening path suppress unary vertices from the bottom up. The child retained at each suppression is the image endpoint, so the path condition gives the required inequality. Conversely, the natural inclusion after either deletion satisfies the embedding conditions. These inclusions compose. On a composite edge path each intermediate child label bounds the labels along its image segment, and is itself bounded below by the original child label. The same argument applies before the image root.
+
+This fixes the direction of compression in using Cao's definitions 21.76 and 21.80. For example, a singleton of label 2 cannot enter the chain \(1\to2\), whereas a singleton of label 1 can enter \(2\to1\). Reversing the label order interchanges the actual extremal sequences.
+
+\section{Classifying all continuations}
+Round brackets denote a root of label 1 and square brackets a root of label 2. The bracketed trees inside a pair are its children. With all labels equal, the relation is ordinary meet embedding. A three-vertex chain embeds precisely when some root-to-leaf path has at least three vertices. A three-vertex fork embeds precisely when some vertex branches. Avoiding the chain forces a star, and avoiding the fork forces a path. Each of these families is totally ordered by size.
+
+A label-1 singleton embeds whenever label 1 occurs. A label-2 singleton embeds precisely when the target root has label 2. The size constraint forces the first term to be one of those singletons.
+
+\paragraph{The first term is \texttt{()}.}
+All later vertices have label 2. The second term can be \texttt{[]} or \texttt{[[]]}. The former ends the sequence. After the latter only \texttt{[]} remains. This branch contributes \(1,2,1\) sequences at lengths \(1,2,3\).
+
+\paragraph{The first term is \texttt{[]}.}
+Every later root has label 1. At position 2 the possibilities are \texttt{()}, \texttt{([])}, and \texttt{(())}. The singleton ends the sequence. After \texttt{([])}, any occurrence of label 2 would give an embedding by taking the first 2 on a path and its label-1 parent. Thus the remaining trees have uniform label 1. At position 3 one can choose the singleton, the two-vertex chain, the three-vertex chain, or the three-vertex fork. The first choice ends the sequence, the second permits only the singleton, and the last two force a decreasing sequence of stars or paths starting at size at most 4. This branch has total length at most 7.
+
+After \texttt{(())}, another label-1 vertex below the root would realize that chain. Hence every subsequent tree has a unique label-1 root and only label 2 below it. The possibilities at position 3 are as follows.
+\tbl{\begin{tabular}{lll}\toprule
+Third tree & Form of later trees & Length bound\\\midrule
+\texttt{()} & no continuation & 3\\
+\texttt{([])} & singleton only & 4\\
+\texttt{([[]])} & stars, in decreasing size & 7\\
+\texttt{([][])} & at most one child at the root & 9\\
+\bottomrule\end{tabular}}
+In the third row a vertex of depth at least 2 realizes the forbidden chain. In the fourth row the unique label-1 vertex forces the fork root to map to it. Write \(U\) for the sole all-2 subtree in that row, taking \(U=\varnothing\) for the singleton. Embedding is exactly ordinary meet embedding between the \(U\)'s, with the empty tree least. Indeed, their roots can move inside the all-2 part and every gap there is allowed.
+
+At position 4, \(|U|\le3\). For \(U\) empty, a singleton or a two-vertex chain, the total length is bounded by 4, 5 or 6, respectively. For a three-vertex chain or fork, later \(U\)'s are empty or belong to one size-ordered family of stars or paths. At position 5 the \emph{whole} tree has size at most 5. The decreasing tail has at most five terms. This proves the upper bound.
+
+\section{The two longest sequences}
+Equality forces the prefix \texttt{[] (()) ([][])}, one of the two three-vertex choices for \(U\), and whole-tree sizes \(5,4,3,2,1\) in the tail. Each size determines a unique remaining shape. The two sequences are
+\begin{center}\small\ttfamily
+[] (()) ([][]) ([[][]]) ([[[[]]]]) ([[[]]]) ([[]]) ([]) ()\\[2pt]
+[] (()) ([][]) ([[[]]]) ([[][][]]) ([[][]]) ([[]]) ([]) ()
+\end{center}
+The first three exclusions force the root label, uniqueness of that label, and the one-child condition. The fourth forbids the opposite three-vertex shape in the tail. Strict decrease then excludes every embedding within the tail. Both sequences attain length 9.
+
+\newpage
+\section{Counting all prefixes and maximal sequences}
+For a size-ordered family admitting sizes \(1,\ldots,d\), including the option to stop, the decreasing tails have generating polynomial \((1+z)^d\). Each subset has a unique decreasing order. Let \(P,R,Q\) count tails after \texttt{[] ([])}, \texttt{[] (())}, and \texttt{[] (()) ([][])}, respectively. The cases above give
+\begin{align*}
+P&=1+z[1+(1+z)+2(1+z)^4],\\
+Q&=1+z[1+(1+z)+(1+z)^2+2(1+z)^5],\\
+R&=1+z[1+(1+z)+(1+z)^4+Q].
+\end{align*}
+The two first-term contributions are \(z+2z^2+z^3\) and \(z+z^2+z^2(P+R)\). Their sum has coefficients \(a_m\) as displayed below. The opposite-label singleton can be appended precisely when it has yet to occur. Once it occurs, it embeds in every possible later tree. Deleting or appending that singleton gives a bijection between extendible sequences of length \(m\) and terminal sequences of length \(m+1\). Hence \(b_1=0\) and \(b_{m+1}=a_m-b_m\).
+\tbl{\begin{tabular}{lrrrrrrrrrr}\toprule
+Length \(m\)&1&2&3&4&5&6&7&8&9&Total\\\midrule
+All \(a_m\)&2&5&9&19&31&33&23&10&2&134\\
+Terminal \(b_m\)&0&2&3&6&13&18&15&8&2&67\\\bottomrule
+\end{tabular}}
+
+\sources
+\cao{\S21.24, Definitions 21.76, 21.80 and 21.81}
+\sourceentry{https://googology.fandom.com/wiki/User_blog:Hyp_cos/extended_Kruskal_theorem}{HypCos, \emph{Extended Kruskal theorem}, strong-gap formulation.}
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{09}{Bounds for the special-above-five function \(a(5)\)}{Bounds for the special-above-five function a(5)}{The special-above-five function}
+\begin{summary}
+Every member above five must divide the product of its smaller predecessors and must divide no larger member. For \(F=5\cdot2^{45}\), the maximum cardinality lies strictly between \(2^{527\cdot2^F}\) and \(2^{6602\cdot2^F}\). The lower bound alternates two planar antichains. The upper bound limits the exponent budgets of five possible classes, allowing arbitrary interleaving.
+\end{summary}
+
+\section{Seeds and exponents}
+Call a set \(A\) of positive integers special above 5 when each \(x\in A,\ x>5\), divides the product of the smaller members of \(A\) and divides no larger member. The maximum size is \(a(5)\). All five seeds \(1,\ldots,5\) can be added. Every later number has the form \(2^a3^b5^c\), and the initial sum of exponent vectors is \((3,1,1)\). In increasing numerical order a new exponent vector must be at most the current sum coordinatewise and must dominate no earlier large vector. These conditions are sufficient as well as necessary.
+\begin{theorem}
+For \(F=5\cdot2^{45}=175{,}921{,}860{,}444{,}160\),
+\[
+ 2^{527\cdot2^F}<a(5)<2^{6602\cdot2^F}.
+\]
+\end{theorem}
+
+\section{A prefix of 54 large members}
+After the five seeds take \((3,1,1)\) and then
+\[
+ (6,2,0),\ (5,4,0),\ (4,8,0),\ (3,14,0),\ (24,1,0).
+\]
+The last five omit 5. Their first four 2 exponents decrease while 3 exponents increase, and the final 3 exponent is smaller than all four. The last ratio is \(2^{21}/3^{13}>1\), and direct integer comparisons check the other transitions and budgets. The new budget is \((48,31,2)\).
+
+Now append \((48,0,2),(51,0,1),(54,0,0)\), giving \((201,31,5)\). Earlier large members all contain 3, the opening value here exceeds \(2^{24}3\), and the successive ratios are \(2^3/5\). Append \((47-j,0,5\cdot2^j)\), \(0\le j\le44\). Its 2 exponent is below 48 and decreases, while its 5 exponent doubles the current budget at each step. The first ratio is \(5^5/2^7\), and subsequent ones are \(5^{5\cdot2^j}/2\), all greater than one. The 54 large members end at \((3,0,F/2)\) with total budget \((1326,31,F)\). Every large term so far has 2 exponent at least three.
+
+\section{Two wings of a planar antichain}
+Fix one coordinate and denote the free primes by \(p_g,p_f\), with exponent budgets \(G,T\). Suppose \(G\ge3,\ T\ge d\ge1,\ p_f^d>p_g\), and \(p_g^M>p_f^{dG+1}\), where \(M=G(G+3)/2\). Use the two lists
+\[
+ (G-j,T+dj)\ (0\le j\le G),\qquad (M2^j,T-1-j)\ (0\le j<T).
+\]
+The first list has available \(f\)-budget at least \((j+1)T\) before step \(j\), and ends with \(g\)-budget \(M\). In the second list each \(g\) uses its entire budget and doubles it. Values increase by the prime-ratio hypotheses, including at the change of lists. Within each list one exponent decreases, while across lists the \(f\) exponent drops below \(T\). There are \(G+T+1\) terms, after which
+\[
+ S_g'=M2^T,\qquad
+ S_f'=(G+2)T+dG(G+1)/2+T(T-1)/2 .
+\]
+
+Apply this construction on the consecutive planes where the 2 exponent is \(2,1,0\), so earlier planes cannot divide later ones. Put
+\begin{align*}
+ B&=527\cdot2^F,& K&=33F+496+F(F-1)/2,\\
+ C&=\tfrac12K(K+3)2^B,& D&=(K+2)B+K(K+1)+B(B-1)/2 .
+\end{align*}
+On plane 2 take \((p_g,p_f;G,T,d)=(3,5;31,F,1)\). Here \(M=527\), \(3^M>5^{G+1}\), and the first value exceeds the prefix endpoint because \(3^{31}5^{F/2}>2\). The last point is \((2,B/2,0)\), leaving budgets \(B,K\) on 3 and 5. There are \(F+32\) terms.
+
+On plane 1 use \((5,3;K,B,2)\). Its first value exceeds the previous endpoint since \(3^{B/2}5^K>2\). Here \(3^2>5\) and \(K(K+3)/2\ge2K+1\). The plane contributes \(K+B+1\) terms, ends at \((1,0,C/2)\), and leaves budgets \(C,D\) on 5 and 3. Finally plane 0 uses \((3,5;D,C,1)\), with first value exceeding the preceding endpoint by the inequality \(3^D5^{C/2}>2\). It contributes \(D+C+1\) terms. The full set has \(93+F+K+B+D+C>C>2^B\) elements.
+
+\section{Canonical classes for the upper bound}
+Take \(e\) the first large vector, \(0\le e\le(3,1,1)\), and \(s=(3,1,1)+e\). Each later \(v\) has some \(v_i<e_i\). Assign it to \((i,h)\) where \(i\) is the first such coordinate, in prime order \(2,3,5\), and \(h=v_i\). There are at most five classes. In each class \(i\) is fixed at \(h\). The free-coordinate lower bound is \(L_k=e_k\) for \(k<i\), zero for \(k>i\).
+
+On one plane each free-coordinate value is distinct across points. If the first point's free coordinates satisfy upper bounds \(W_p,W_q\), every subsequent point is smaller in at least one coordinate. The capacity is at most \(n=1+(W_p-L_p)+(W_q-L_q)\). The corresponding allowances for additions and doublings are
+\[
+ A_i=hn,\quad d_i=0,\qquad A_k=\sum_{x=L_k}^{W_k}x,\quad d_k=W_m-L_m
+\]
+for free \(k\) and the other free coordinate \(m\). A value at most the first value in coordinate \(k\) contributes to the additive sum only once. Each larger value needs a distinct smaller value in coordinate \(m\), and at most doubles the current \(k\)-budget. Thus after any interleaving of classes with known first-point bounds,
+\[
+ S_k\le\left(s_k+\sum_{\rm classes} A_k\right)2^{\sum_{\rm classes}d_k}.
+\]
+Moving additions ahead of all doublings gives this upper bound at every prefix.
+
+\subsection*{A sharper bound for one order of activation}
+Number the coordinates \(1,2,3\). Suppose the first classes are \((2,0),(3,0)\). Then \(e_2=e_3=1\). In the first, the 3 exponent vanishes and the 2 exponent is at least \(e_1\). Put \(X=s_1,\ Y=s_3\le2,\ M=X+\sum_{r=e_1}^{X}r\). Up to the first point with zero 5 exponent, there is at most one positive 5 exponent strictly below the first one. Hence after the bounded small contributions the 2 budget can double at most once, giving at most \(2M\). If a pure power \((a,0,0)\) does occur, at its first occurrence \(a\le2M\) by the preceding budget (and \(a\le X\) if it opens the class). Any first point on \((3,0)\) must then have 2 exponent smaller than \(a\). In either case \(2M\) bounds the 2 exponent of that second class's first point.
+
+\section{The first three classes and the last two}
+Enumerate each possible \(e\) in its finite box with value greater than five, then each ordered pair and triple of distinct allowed classes. For the first use \(W=s\). For the second use \(W_k=(s_k+A_{1,k})2^{d_{1,k}}\) and the improvement above. For the third use both first classes in the budget formula. The classes stay available for later reuse. This enumerates 86 ordered pairs and 156 triples. The companion gives the following maxima of the bounding expressions.
+\begin{itemize}
+\item Including \(e\), two classes have capacity at most 54 and three have capacity at most \(F+95\).
+\item After three classes at most one coordinate bound \(C_k2^{E_k}\) exceeds \(2^{F-2}\), with \(C_k=s_k+\sum A_k,\ E_k=\sum d_k\). This happens in six cases, all with \(C_k=825\) and \(E_k=F+3\), hence value \(6600\cdot2^F\).
+\end{itemize}
+The remaining bounds use \(E_k+\lceil\log_2 C_k\rceil\le F-2\). This keeps the finite comparison small even though \(2^F\) is enormous. The total budget before the fourth activation is strictly below \(6601\cdot2^F\).
+
+A fourth class can have capacity at most \(1+6601\cdot2^F\). Thus at most \(T_4=F+96+6601\cdot2^F\) large terms belong to the first four classes, including \(e\). If the fifth occurs, its first point sees total budget at most \(5\cdot2^{T_4}\), since the initial total is five and each large term at most doubles it. Its capacity is at most one plus this quantity. Including the seeds gives
+\[
+ a(5)\le T_4+6+5\cdot2^{T_4}<2^{T_4+3}<2^{6602\cdot2^F},
+\]
+using \(T_4\ge4\) and \(F+99<2^F\). Sequences using fewer classes obey the earlier capacity bounds. The estimate applies to every finite prefix.
+
+\sources
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt.12pt.6_1_00-23kmig3.pdf}{Harvey Friedman, \emph{Enormous Integers in Real Life}, \S7.}
+\sourceentry{https://oeis.org/A323457}{OEIS A323457, the special-above-\(n\) function.}
+\sourceentry{https://www.ams.org/books/prb/036/}{Daniel J. Velleman and Stan Wagon, \emph{Bicycle or Unicycle?}, solution to Problem 38 (Henle's construction).}
+\companion{09-a5}
+\end{document}

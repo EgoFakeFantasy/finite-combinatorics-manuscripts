@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{08}{Norm bounds for lattice paths from \((2,2,2)\)}{Norm bounds for lattice paths from (2,2,2)}{Lattice paths from (2,2,2)}
+\begin{summary}
+A self-avoiding unit-step path in the nonnegative integer lattice is constrained whenever a later vertex dominates an earlier one. For the \(\ell^1\) norm the fifth binary logarithm of the maximum vertex count lies strictly between 520 and 521. We also give separate bounds for the Euclidean condition and for paths satisfying both. The construction and the universal estimate both use the six first visits to low coordinate planes.
+\end{summary}
+
+\section{Definitions and bounds}
+The initial point is \((2,2,2)\). All vertices are distinct and neighboring vertices are at \(\ell^1\)-distance one. For every earlier \(u\) and later \(v\) with \(u\le v\) coordinatewise, require \(\|v\|_p<2\|u\|_p\). Let \(W_p\) be the maximum number of vertices for \(p=1,2\), and \(W_{\rm both}\) the maximum under both restrictions. Set \(E(x)=2^x\), with \(E^r\) denoting iteration. The forcing-length version of the Euclidean problem is \(W_2+1\).
+\begin{theorem}
+\[
+ \begin{array}{rcl}
+ E^5(520)&<W_1<&E^5(521),\\
+ E^5(190)&<W_2<&E^5(198),\\
+ E^5(173)&<W_{\rm both}<&E^5(181).
+ \end{array}
+\]
+All three vertex counts lie between \(2\uparrow\uparrow8\) and \(2\uparrow\uparrow9\).
+\end{theorem}
+
+\section{The first low plane}
+An event is the first time one coordinate attains 1 or 0. Unit steps allow at most six events, one at a time. At every point whose coordinates are all at least two, comparison with the initial point bounds the sum by 11 in the \(\ell^1\) case. In the Euclidean case the squared norm is at most 47, also giving sum at most 11 by Cauchy--Schwarz. The individual coordinate caps are \(I=7\) and \(I=6\), respectively. The simultaneous condition uses 6. By symmetry the first event may be at \(q=(1,a,b)\) with predecessor \((2,a,b)\). Here \(a,b\ge2\), and \(a+b\le9\) or \(a^2+b^2\le43\) in the respective cases.
+
+At fixed coordinates \(h,t\) let a third coordinate increase from \(c\) to \(d\). Solving the strict comparison with the starting point gives the largest endpoint
+\[
+ Q_1=2c+h+t-1,\qquad Q_2=\left\lfloor\sqrt{4c^2+3h^2+3t^2-1}\right\rfloor,\qquad
+ Q_{\rm both}=\min(Q_1,Q_2).
+\]
+Here the initial norm is positive. These functions are nondecreasing. If \(h+t>0\) and \(c\ge1\), each gives at least \(2c\).
+
+\paragraph{A bound that permits backtracking.}
+Before the second event, at \(x=1,\ y\ge a\), comparison with \(q\) gives \(z\le Q(1,a,b)\) whenever \(z\ge b\), and smaller \(z\) also satisfy it. Put \(M(a)=\max(I,Q(1,a,b))\) and \(M(t)=Q(1,t,M(t+1))\) for \(t=a-1,\ldots,2\). At \(x=1,y=t\) every \(z\le M(t)\). Indeed at the first visit to \(x=1,y\le t\), say \((1,u,v)\), the predecessor either had \(x=2\) and all coordinates at least two, or had \(x=1,y=t+1\). Thus \(v\le M(t+1)\). A later \((1,t,z)\) with \(z\ge v\) dominates that first point. Bounding its starting norm by the one at \((1,t,M(t+1))\) gives the result. For \(z<v\) it holds immediately. Induct downwards and exchange \(y,z\) for the other wing.
+
+In the central part \(y\ge a,z\ge b\), the \(\ell^1\) sum is at most \(2(1+a+b)-1\) or the squared norm at most \(4(1+a^2+b^2)-1\). For the Euclidean condition a central sum cap is \(1+\lfloor\sqrt{2[4(1+a^2+b^2)-2]}\rfloor\). Enumerating the finite entrance choices and both wings gives the following maxima.
+\tbl{\begin{tabular}{lrrrr}\toprule
+Rule & Entrances & Max.\ sum & Max.\ squared norm used & Witness endpoint\\\midrule
+\(\ell^1\) &21&515&---&\((1,2,512)\)\\
+\(\ell^2\) &17&187&33861&\((1,2,184)\)\\
+Both &17&171&28229&\((1,2,168)\)\\\bottomrule
+\end{tabular}}
+To attain the maxima, increase \(y\) from 2 to \(I\), enter \((1,I,2)\), use the full endpoint \(Q\) in each row and decrease \(y\) to 2. The three actual prefixes contain 522, 192 and 176 vertices. All pairs can be checked directly.
+
+\section{Six stages of a long path}
+Upon entering a new coordinate minimum \(h\), every earlier point has larger value there and cannot embed coordinatewise into a new point. Within this plane make a second coordinate, the fuel, strictly decrease between rows. Only within-row comparisons remain, and monotone growth up to the allowed endpoint makes them all legal. Connector steps decrease one coordinate by one and no vertex repeats.
+
+From first-stage endpoint \((1,2,V_0)\), with \(V_0=512,184,168\), enter \(y=1\). Decrease fuel \(z\) from \(V_0\) to 2, initially \(x=1\), taking the exact \(Q(1,t,c)\) each row. Write \(V_1\) for the final \(x\). The 511, 183 or 167 row recursions give \(\lfloor\log_2 V_1\rfloor=520,190,173\). In the first case \(V_1=2^{520}\) exactly. The \(\ell^1\) recurrence over \(t=M,\ldots,L\), \(n=M-L+1\), ends at \(2^n(c+h+M-2)+3-L-h\). In the other cases \(V_1\) strictly exceeds the indicated power of two. The companion evaluates all second-stage endpoints as integers.
+\tbl{\begin{tabular}{llll}\toprule
+New plane & Fuel range & Growing coordinate starts at & End value\\\midrule
+\(z=1\)&\(x:V_1\to1\)&1&\(V_2=(V_1+2)2^{V_1-1}\)\\
+\(x=0\)&\(y:V_2\to1\)&1&\(V_3=(V_2+1)2^{V_2-1}\)\\
+\(y=0\)&\(z:V_3\to1\)&0&\(V_4=(V_3-1)2^{V_3-1}\)\\
+\(z=0\)&\(x:V_4\to0\)&0&\(V_5=(V_4-1)2^{V_4}-1\)\\\bottomrule
+\end{tabular}}
+For \(M\ge4\) direct substitution gives \(Q(1,M,1)\ge M+2\), \(Q(0,M,1)\ge M+1\) and \(Q(0,M,0)\ge M-1\) under both conditions. Use these endpoints on the first rows, double on the subsequent positive-fuel rows, and take \(2c-1\) at zero fuel. The endpoints successively are \((V_1,1,2),(1,V_2,1),(0,1,V_3),(V_4,0,1),(0,V_5,0)\). Each \(V_{j+1}>2^{V_j}\) for \(1\le j\le4\), and the path has at least \(V_5+1\) vertices. This proves all three lower bounds.
+
+\section{Bounding arbitrary returns to a low plane}
+Let \(q_P=(h,a,b)\) be the first point in a low plane. Any later point there with norm at least \(2\|q_P\|\) must have a free coordinate below \(a\) or \(b\). Such points lie on at most \(a+b\) coordinate lines, or \(a-m_j+b-m_k\) with known coordinate minima \(m\). On a line its first point \(u\) controls all subsequent points by \(2\|u\|\), since a larger free coordinate forces domination and a smaller one decreases the norm. The origin can occur only at the end.
+
+Between events suppose all previous points and the new entrance have norm \(<R\). Start with cap \(B=2R\), and mark already visited lines as used. Without a first visit to a new line, the initial point, a plane entrance or a previously visited line supplies the strict bound \(B\). On first touching an unused line a unit step gives norm at most \(B\) in the integer \(\ell^1\) case and less than \(B+1\) in the Euclidean case. Mark every line just encountered and update the cap to \(2B\) or \(2B+2\), respectively. At equality the strict comparison on a subsequent visit still suffices. With at most \(C\) newly used lines, the end cap is \(B2^C\) or \((B+2)2^C-2\).
+
+\subsection*{The second event}
+Use strict first-stage caps \(R_1=516,185,172\), using the sum for the simultaneous rule. The second entrance lowers the norm, and the coordinate minima now sum to 4. The first plane contributes at most six residual lines since \(a+b\le9\) and at most one new free-coordinate minimum has fallen to 1. The new plane contributes at most its entrance sum minus four. This gives \(C_2\le188\) for the Euclidean rule and \(C_2\le172\) for the simultaneous one.
+
+For the \(\ell^1\) rule the first plane initially has at most \(a+b-4\le5\) lines and its entrance sum is at most 10, giving initial cap 20. If its actual peak reached 320 then all five lines were used, since four doublings would give a strict cap of 320. Going to zero on the same axis adds no line there. A new axis at 1 adds only the intersection line, already hit if the entrance lies on the first plane. Otherwise the predecessor has all coordinates at least two, so the entrance sum is at most 10 and at most seven lines need consideration. In the high-peak case the new entrance sum is at most 514, giving at most 510 future first visits. If the peak is below 320, the new entrance sum is at most 318, giving \(314+6=320\) lines and cap \(640\cdot2^{320}\). The uniform strict second-stage caps are therefore
+\[
+ R_2=1032\cdot2^{510},\qquad 372\cdot2^{188}-2,\qquad 344\cdot2^{172}
+\]
+in the three respective cases.
+
+\newpage
+\subsection*{The four remaining events}
+For \(3\le j\le6\), overestimate by allowing all lines in all visited planes. In the sum cases, set
+\[
+ C_j=9+\sum_{t=1}^{j-1}(R_t-1),\qquad R_j=2R_{j-1}2^{C_j}.
+\]
+For the Euclidean rule, use
+\[
+ C_j=9+\sum_{t=1}^{j-1}\lfloor\sqrt{2R_t^2}\rfloor,\qquad
+ R_j=(2R_{j-1}+2)2^{C_j}-2.
+\]
+Indeed the first entrance has free-coordinate sum at most nine. For each later entrance its sum is bounded by the previous strict sum cap minus one, or by Cauchy--Schwarz in the Euclidean case. A path with fewer events obeys the same enlarged final cap. Since \(R_j\ge16R_{j-1}\), the preceding caps sum to at most \(16R_{j-1}/15\). For \(R\ge256\), both \(\log_2(2R+2)\) and 9 are at most \(R/16\). Thus \(R_j\le2^{cR_{j-1}}\), with \(c=5/4\) in the sum cases and \(c=2\) in the Euclidean case. Counting nonnegative lattice points gives the respective length bounds \(\binom{R_6+2}{3}\) and \(\binom{\lfloor\sqrt{3R_6^2}\rfloor+3}{3}\). All are bounded by \((2R_6+2)^3\).
+
+\section{Compressing the upper bound}
+Take \(K=521,198,181\) respectively. The explicit \(R_2\)'s satisfy \(cR_2\le(15/16)E(K)\) by integer comparison. Hence \(R_3\le E^2(K)/16\). Inductively \(R_{j-1}\le E^{j-2}(K)/16\) implies \(R_j\le(E^{j-1}(K))^{1/8}\le E^{j-1}(K)/16\). In particular \(R_6\le(E^5(K))^{1/8}\), so \((2R_6+2)^3<E^5(K)\). This yields the stated strict upper endpoints.
+
+\sources
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt112201-167h1l6.pdf}{Harvey Friedman, \emph{Lecture Notes on Enormous Integers}, Theorems 5.2--5.3.}
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/MathMeanMathLogic042100-1sj09o1.pdf}{Harvey Friedman, \emph{The Mathematical Meaning of Mathematical Logic} (2000), Euclidean formulation.}
+\companion{08-w222}
+\end{document}

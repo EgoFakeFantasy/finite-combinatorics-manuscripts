@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{05}{Optimal degenerative cloning of circles}{Optimal degenerative cloning of circles}{Degenerative cloning}
+\begin{summary}
+Starting from three concentric circles, the longest restricted degenerative-cloning process admits an exact integer recurrence. We first solve the scheduling problem for every forest of stars. A two-coordinate potential tracks both the surviving circles and the operations already spent, and proves optimality of processing the smallest positive star first.
+\end{summary}
+
+\section{The rule and its forest representation}
+A configuration is a finite set of disjoint plane circles. Choose one circle with everything inside it and replace this part by \(q\ge2\) parallel copies, counting the original. Delete exactly one circle from each copy. A deleted circle's contents survive, and different copies may use different deletions. Only the final total \(N'\) of the step is constrained, by \(N'\le2N\). The function \(\mathrm{RMDC}(3)\) counts the maximum number of operations from three concentric circles.
+
+The nearest enclosing circle is the parent in an unordered rooted forest. Conversely every finite forest is realized by nesting disjoint disks. A chosen subtree is copied among its siblings. Deleting a vertex promotes all its children to its parent, possibly creating new roots. This gives both directions of the correspondence.
+
+Write \(S_k\) for a root with \(k\) leaves, with \(S_0\) a singleton. On a forest of stars the complete transition list is short. Choosing an isolated \(S_0\) removes it. Choosing a leaf of \(S_k\), \(k\ge1\), replaces the star by \(S_{k-1}\) and reduces \(N\) by one. Choosing its root and deleting a leaf in \(m\) copies and the root in \(q-m\) copies gives \(m\) stars \(S_{k-1}\) and \(k(q-m)\) singletons, with
+\[
+ 0\le m\le q,\qquad N'=N-k-1+kq,\qquad
+ 2\le q\le\left\lfloor(N+k+1)/k\right\rfloor .
+\]
+At \(k=1\) the two deletions agree. The count vector of stars in decreasing rank, including rank zero, decreases lexicographically. Every process terminates and any prefix can be extended to the empty forest.
+
+Isolated singleton deletions can be postponed. Keep each such circle until the positive-rank operations of the original process have all been performed. Carrying \(d\) extra circles preserves legality since \(N'+d\le2(N+d)\). Delete the retained singletons at the end. This preserves length and leaves every positive-rank operation available, including the choice of an internal leaf.
+
+\section{An explicit recursion}
+For \(k\ge1\), \(n\ge k+1\), set
+\[
+ q_k(n)=\left\lfloor\frac{n+k+1}{k}\right\rfloor,\qquad
+ d_k(n)=n-k-1+kq_k(n)=2n-((n+1)\bmod k).
+\]
+Put \(G_0(n)=n,\ H_0(n)=0\). Let \(n_0=d_k(n)\), \(n_{j+1}=G_{k-1}(n_j)\) for \(0\le j<q=q_k(n)\), and define
+\[
+ G_k(n)=n_q,\qquad H_k(n)=1+\sum_{j=0}^{q-1}H_{k-1}(n_j).
+\]
+The operation represented by this pair makes the largest permitted number of copies of a designated \(S_k\), deletes one leaf from each, then processes the resulting \(S_{k-1}\)'s in succession, retaining all isolated circles. \(G_k\) is the total size afterwards, including untouched external components, and \(H_k\) counts operations. In particular \(G_1(n)=2n,\ H_1(n)=1\), and
+\[
+ G_2(n)=\bigl(2n-((n+1)\bmod2)\bigr)2^{\lfloor(n+3)/2\rfloor},
+ \qquad H_2(n)=1+\lfloor(n+3)/2\rfloor .
+\]
+
+\section{An exchange inequality for size and time}
+Use the coordinatewise order on \(z=(n,t)\). Define \(T_k(z)=(d_k(n),t+1)\) and \(M_k(z)=(G_k(n),t+H_k(n))\), with \(M_0=\id\). Then
+\[
+ M_k(z)=M_{k-1}^{\,q_k(n)}T_k(z).
+\]
+Here and below superscripts on maps mean iteration. Both \(q_k,d_k\) are nondecreasing, \(q_k\ge2\) and \(n\le d_k(n)\le2n\). Induction gives monotonicity and \(M_k(z)\ge z\). For \(k\ge1\) the first coordinate at least doubles and the second increases by at least one. For \(k\ge2\) the size increases at least fourfold by two lower-rank iterations. Thus \(T_k\le M_{k-1}\) and \(M_{k-1}\le M_k\) on the common domain for \(k\ge2\). Also \(q_k(G_i(n))\ge q_k(n)+1\) for \(i\ge1,\ n\ge k+1\).
+
+\begin{lemma}
+If \(1\le i\le j\) and \(n\ge j+1\), then \(M_iM_j(z)\le M_jM_i(z)\).
+\end{lemma}
+\begin{proof}
+Equality holds for \(i=j\). Induct on \(j\) and suppose \(i<j\). With \(q=q_j(n)\), move \(M_i\) past the \(q\) copies of \(M_{j-1}\) using the inductive inequality. In addition
+\[
+ M_iT_j(z)\le M_iM_{j-1}(z)\le M_{j-1}M_i(z).
+\]
+Hence \(M_iM_j(z)\le M_{j-1}^{q+1}M_i(z)\). At \(M_i(z)\) the copy count is at least \(q+1\), and \(T_j(M_i(z))\ge M_i(z)\). The last expression is therefore at most \(M_jM_i(z)\).
+\end{proof}
+
+\section{Optimal play on any star forest}
+Let \(C\) be the multiset of positive ranks, in nondecreasing order \(k_1,\ldots,k_m\). Its potential is \(\Phi(z,C)=M_{k_m}\cdots M_{k_1}(z)\), with empty product \(\id\). Inserting extra ranks in sorted order can only increase the potential.
+\begin{theorem}
+If \(\Phi((N,0),C)=(N_*,t_*)\), the exact remaining number of operations is \(N_*+t_*\). An optimal strategy always processes a star of least positive rank, making all allowed copies and deleting a leaf in each, then deletes all singletons.
+\end{theorem}
+\begin{proof}
+Consider processing \(S_k\). Let \(L\) be the ordered composition of all existing lower ranks, \(R\) that of the remaining ranks at least \(k\), omitting the chosen star. The old potential is \(RM_kL(z)\). After a full-copy leaf-deletion step it is \(RM_{k-1}^{q}LT_k(z)\), \(q=q_k(n)\), since the new rank \(k-1\) is last among the low ranks. If \(L=\id\), the two values agree. Otherwise \(k\ge2\), and the exchange lemma gives
+\[
+ LT_k(z)\le LM_{k-1}(z)\le M_{k-1}L(z).
+\]
+The size coordinate of \(L(z)\) is at least \(2n\), so \(q_k\) there is at least \(q+1\). It follows that
+\[
+ RM_{k-1}^{q}LT_k(z)\le RM_{k-1}^{q+1}L(z)\le RM_kL(z).
+\]
+An internal-leaf deletion yields size \(n-1\) and one child star. Fewer copies or a root deletion in some copies gives at most the size and the number of positive child stars in the full-copy step. The time increment is always one. Monotonicity and sorted insertion bound the potential after every legal move.
+
+By postponement the terminal cost is the sum of the final two coordinates, bounded by \(N_*+t_*\). Least-rank full-copy moves preserve both coordinates of the potential throughout, and termination gives equality.
+\end{proof}
+
+\section{The three possible first moves}
+Choosing only the innermost circle gives \(S_1\), with five operations left, hence six altogether. Choosing both inner circles gives \(S_q\) inside the original outer boundary, \(2\le q\le5\), with size \(q+1\). Its remaining value is \(G_q(q+1)+H_q(q+1)\), maximized at \(q=5\) by monotonicity in size and rank. Choosing all three gives \(q=2\) or 3 copies of \(S_1\), for a total of \(1+q+2q\,2^q\le52\).
+
+In the middle case \(S_5\) has size 6. Its maximal split uses two copies, produces two \(S_4\)'s and leaves size 10. As \(G_4(n)\ge4n\), the eventual singleton count already exceeds the other two alternatives. Thus
+\[
+ \boxed{\mathrm{RMDC}(3)=G_4(G_4(10))+H_4(10)+H_4(G_4(10))+2.}
+\]
+The final two operations counted separately are the opening move and the split of \(S_5\). The recurrence uses integer arithmetic and finite iteration at decreasing ranks.
+
+\sources
+\cao{\S20.11, Definitions 20.18--20.21}
+\sourceentry{https://fomarchive.ugent.be/2001-May/004892.html}{Harvey Friedman, \emph{Degenerative Cloning}, FOM 106 (2001), including the lower bound \(A_4(64000)\).}
+\sourceentry{https://fomarchive.ugent.be/2001-May/004900.html}{Harvey Friedman, \emph{Degenerative Cloning / Deterministic Formulations} (2001).}
+\companion{05-rmdc3}
+\end{document}

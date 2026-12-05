@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{02}{Extremal windows for \(\mathrm{Circle}(2)\)}{Extremal windows for Circle(2)}{Circle windows in the plane}
+\begin{summary}
+For pairwise disjoint circles, compare each window of indices \(i,\ldots,2i\) with each later window by ambient homeomorphism. Starting at \(i=2\), the maximum bad length is 19 and the forcing length is 20. There is one extremal sequence of unlabelled window shapes. When the indices are retained, exactly 240 different window systems occur.
+\end{summary}
+
+\section{The two thresholds}
+Let \(C_1,\ldots,C_n\) be disjoint nondegenerate Euclidean circles, with nesting allowed. The sequence is \(k\)-good if some \(k\le i<j\le\lfloor n/2\rfloor\) and some homeomorphism \(h\) of the plane satisfy
+\[
+ h\left(\bigcup_{r=i}^{2i}C_r\right)\subseteq\bigcup_{r=j}^{2j}C_r .
+\]
+Write \(B_k\) for the maximum bad length and \(T_k\) for the first length forcing goodness. Badness passes to prefixes, so \(T_k=B_k+1\). One can always append a circle to an even-length bad sequence, since the odd final index enters no window.
+\begin{theorem}
+\(B_2=19\) and \(T_2=20\). Every extremal sequence induces the same eight unlabelled window shapes. Exactly 240 systems of labelled window ancestor orders realize these shapes.
+\end{theorem}
+The labels here record the indices visible together in a window. Relations between labels that never meet in a window can vary even when the entire window system is fixed.
+
+\section{From circles to induced suborders}
+Order the circles by containment of their bounded interiors, with outer circles above their descendants in the forest drawing. The immediate enclosing circle is the parent. Conversely, recursively place disjoint closed child disks inside their parent disk to realize any finite rooted forest.
+\begin{lemma}
+An ambient homeomorphism maps one union of circles into another exactly when there is an injection of their ancestor orders preserving and reflecting ancestry.
+\end{lemma}
+\begin{proof}
+A source circle has connected image inside a single target circle. A proper compact connected subset of a punctured circle is an interval or a point, so the image fills the target circle. Compactness of the closed interior disk distinguishes its image as the bounded side. Thus containment is preserved in both directions.
+
+Conversely, retain only the target circles selected by the injection. The forests are isomorphic. On the one-point compactification, each complementary region, taken with its boundary, is a genus-zero surface with holes. Choose orientation-compatible maps on corresponding boundary circles. The classification of compact surfaces gives orientation-preserving homeomorphisms with the required boundary permutation. Differences on each boundary are isotopic to the identity and can be corrected in disjoint collars. In the outer region an interior point can be moved so that infinity is fixed. Glue the region maps along their now identical boundary maps and remove infinity.
+\end{proof}
+Restricting a forest to a window makes each retained vertex a child of its nearest retained ancestor. In a comparison between windows, the embedding may ignore the numeric labels. Those labels govern which circles belong to both windows.
+
+\section{A single global witness}
+Number the circles from 1 to 19 and use 0 for a root. In label order the parent list is
+\[
+(0,3,4,0,10,9,8,0,4,4,0,0,8,0,0,0,0,0,0).
+\]
+Write \(P_r,S_r\) for the \(r\)-vertex chain and \(r\)-vertex star, and \(+\) for disjoint union. The successive windows starting at \(2,\ldots,9\) are
+\[
+\begin{gathered}
+ P_3,\quad S_4,\quad S_3+S_2,\quad 3S_2,\\
+ 2S_2+3S_1,\quad S_3+5S_1,\quad S_2+7S_1,\quad 10S_1 .
+\end{gathered}
+\]
+After the first window all components are stars of height at most one edge. Each nontrivial source star needs its own target star with sufficiently many leaves. Successively the missing features are a three-leaf star, two nontrivial stars including a two-leaf star, three nontrivial stars, two nontrivial stars, a two-leaf star, and a comparable pair. This excludes all 28 comparisons.
+
+Explicit rational circles are available for any such parent map. Put root disks of radius 1 at \((4j,0)\). For a parent of radius \(r\), center \((x,0)\), and \(d\) children, give child \(j\) center \((x+r(2j-d-1)/(2(d+1)),0)\) and radius \(r/(4(d+1))\). Neighboring centers are \(r/(d+1)\) apart, twice the sum of the radii, and every child lies in its parent.
+
+\section{Ruling out a twentieth circle}
+Nine windows would give a bad sequence of forests of orders \(3,\ldots,11\), even after forgetting their overlaps. There are four possible first forests. Avoidance of a three-chain leaves unions of stars. Avoidance of a three-vertex fork leaves unions of chains, since no vertex can have incomparable descendants. Avoidance of a two-chain plus an isolated point makes every nonleaf comparable with every vertex, giving a trunk with a leaf cluster or a pure antichain. There are \(n\) such shapes on \(n\) vertices. Avoiding a three-antichain gives width at most two. Width equals the number of leaves, since incomparable vertices have disjoint sets of descendant leaves. The shapes are a chain, or two arms \(1\le a\le b\) with a common trunk of \(s\ge0\) vertices and \(s+a+b=n\). The case \(s=0\) gives two independent chains. This last domain has \(1+\sum_{m=2}^n\lfloor m/2\rfloor\) elements.
+
+A tree is encoded by enclosing its sorted child strings in parentheses, and a forest by concatenating its sorted root strings. Add an isolated root or add a leaf at every possible existing vertex, then deduplicate. Removing a leaf proves the generation complete. To test induced embedding, restrict the target to each subset of the source size, recover nearest retained parents, and compare codes. The numbers of forests of orders 0 through 11 are
+\[
+1,1,2,4,9,20,48,115,286,719,1842,4766 .
+\]
+Fix a first forest \(A\). Set \(\mathcal P_3=\{(A)\}\) and extend every \(Q\in\mathcal P_m\) by every \((m+1)\)-vertex forest \(G\) such that \(H\not\preceq G\) for all \(H\in Q\). Removing the last term proves by induction that the recursion counts every bad prefix exactly once.
+\tbl{\begin{tabular}{lrrrrrrrrr}\toprule
+First forest & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\\midrule
+Three-chain & 1 & 5 & 19 & 52 & 82 & 76 & 31 & 4 & 0 \\
+Fork & 1 & 5 & 23 & 92 & 198 & 198 & 88 & 12 & 0 \\
+Chain plus singleton & 1 & 4 & 12 & 18 & 8 & 0 & 0 & 0 & 0 \\
+Three-antichain & 1 & 5 & 20 & 55 & 83 & 73 & 30 & 4 & 0 \\
+\bottomrule\end{tabular}}
+The final column rules out 20 circles. At order 10 there are still twenty abstract candidates.
+
+\section{Matching the overlaps of adjacent windows}
+Consecutive index sets overlap in \([i+1,2i]\), whose \emph{labelled} induced orders must agree. Enumerate the distinct labellings of a candidate's three-vertex first window. For each later transition delete the smallest label, then insert the two new labels in order. Inserting one vertex means choosing its parent (possibly a virtual root) and moving any subset of that parent's children under the new vertex. Deleting the new vertex reverses just this operation, proving completeness. Before the second insertion one may discard shapes that cannot be obtained by deleting a vertex of the desired next window.
+
+For each labelled last window \(q\), the number of paths reaching it is the sum of the counts at all predecessor windows admitting this transition. Add counts when paths merge. The table shows the full intermediate counts for the twenty abstract candidates, in the companion's enumeration order.
+\tbl{\begin{tabular}{rrrrrrrrr}\toprule
+Candidate & $i=2$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\\midrule
+1 & 6 & 6 & 42 & 24 & 288 & 288 & 96 & 0 \\
+2 & 6 & 6 & 42 & 24 & 168 & 0 & 0 & 0 \\
+3 & 6 & 6 & 42 & 96 & 0 & 0 & 0 & 0 \\
+4 & 6 & 6 & 42 & 96 & 96 & 192 & 1488 & 240 \\
+5 & 3 & 24 & 48 & 0 & 0 & 0 & 0 & 0 \\
+6 & 3 & 24 & 48 & 0 & 0 & 0 & 0 & 0 \\
+7 & 3 & 24 & 48 & 96 & 0 & 0 & 0 & 0 \\
+8 & 3 & 24 & 48 & 96 & 96 & 0 & 0 & 0 \\
+9 & 3 & 24 & 24 & 0 & 0 & 0 & 0 & 0 \\
+10 & 3 & 24 & 24 & 0 & 0 & 0 & 0 & 0 \\
+11 & 3 & 1 & 18 & 48 & 0 & 0 & 0 & 0 \\
+12 & 3 & 1 & 18 & 48 & 0 & 0 & 0 & 0 \\
+13 & 3 & 1 & 24 & 192 & 1920 & 23040 & 0 & 0 \\
+14 & 3 & 1 & 24 & 192 & 576 & 0 & 0 & 0 \\
+15 & 3 & 1 & 24 & 144 & 2880 & 0 & 0 & 0 \\
+16 & 3 & 1 & 24 & 144 & 0 & 0 & 0 & 0 \\
+17 & 1 & 2 & 4 & 48 & 528 & 576 & 0 & 0 \\
+18 & 1 & 2 & 4 & 48 & 144 & 4320 & 0 & 0 \\
+19 & 1 & 2 & 4 & 0 & 0 & 0 & 0 & 0 \\
+20 & 1 & 2 & 4 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}}
+Only candidate 4 survives, and the explicit global witness realizes its shapes. This proves unlabelled uniqueness.
+
+\section{Realizing all 240 labelled systems}
+For each surviving path prescribe positive and negative ordered ancestor pairs on vertices \(2,\ldots,18\) from all eight windows. Close the positive pairs transitively, rejecting a cycle or a forbidden pair. If a vertex has incomparable required ancestors \(a,b\), branch on \(a\) preceding \(b\) or \(b\) preceding \(a\). Each branch decides a new pair. When all ancestor sets are chains, assign each vertex its nearest ancestor as parent. The resulting forest satisfies every prescription. Vertices 1 and 19 may be added as isolated roots.
+
+The companion constructs a global witness for each of the 240 paths. It checks the eight exact window parent arrays, their 28 comparisons, and the disjointness and nesting of the rational circles. Distinct paths give distinct labelled window systems. This also supplies the matching lower bound for the labelled count.
+
+\section{The first threshold}
+For \(k=1\) one gets \(B_1=5\), \(T_1=6\). Let circle 1 contain circle 2, and place the other three outside both and each other. A two-chain then faces a three-antichain. With six circles, if the first window is a two-chain, both remaining windows must be antichains to avoid it, and the smaller embeds in the larger. If the first is a two-antichain, both remaining windows must be chains and the same argument applies. Thus Cao's forcing-length convention in Definition 20.17 gives six at this parameter.
+
+\sources
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt.12pt.6_1_00-23kmig3.pdf}{Harvey Friedman, \emph{Enormous Integers in Real Life}, Theorem 12.1.}
+\cao{Definition 20.17 and equation (20.353)}
+\companion{02-circle2}
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{04}{The divisibility-antichain number \(\#(14)\)}{The divisibility-antichain number \#(14)}{Divisibility antichains}
+\begin{summary}
+An antichain of positive integers obeys the product condition above 14 if every larger member divides the product of all its predecessors. Its maximum cardinality is \(2{,}621{,}482\). An explicit construction attains this value. The upper bound reduces to two-dimensional antichains and a finite search ending when a second coordinate plane becomes active.
+\end{summary}
+
+\section{The function}
+Let \(P_k(A)\) mean that no distinct members of \(A\) divide one another and that each \(x\in A\) with \(x>k\) divides \(\prod_{y\in A,\ y<x}y\), with empty product 1. Define \(\#(k)=\max\{|A|:P_k(A)\}\). Antichainhood applies to the seeds \(A\cap[1,k]\) as well. Friedman gave the lower bound 530 for the convention used here.
+\begin{theorem}
+\(\#(14)=5\cdot2^{19}+42=2{,}621{,}482\).
+\end{theorem}
+In increasing numerical order, let \(S_p\) be the sum of the exponents of prime \(p\) already used. A new large member may use at most \(S_p\) in coordinate \(p\). Its exponent vector must dominate no earlier vector. These tests and strict increase suffice, since a larger integer cannot divide a smaller one.
+
+\section{An attaining antichain}
+Start with \(8,10,11,12,13,14\). Their budgets on \(2,3,5,7\) are \((7,1,1,1)\), with one unit each on 11 and 13. Append
+\[
+ 105,\quad441=3^2 7^2,\quad1029=3\cdot7^3,\quad
+ 1701=3^5 7,\quad118098=2\cdot3^{10}.
+\]
+The budgets on \((3,5,7)\) become \((2,2,2),(4,2,4),(5,2,7),(10,2,8),(20,2,8)\). The first four are incomparable by their 5 exponent and opposite changes on 3 and 7. The mixed even number has only one factor of 2 and no factor 5 or 7.
+
+Next append \(3^{20}5^2,3^{22}5,3^{24}\), followed by
+\[
+ z_a=3^a5^{5\cdot2^{19-a}}\qquad (a=19,18,\ldots,1).
+\]
+The first three increase by ratios \(9/5\). The next ratio is \((5/3)^5\) and subsequent ratios exceed one. The two exponents change in opposite directions within each group, and the 3 exponent drops at the transition. The early odd terms contain 7 and the even terms contain 2. The first three new terms bring the 5 budget to 5. Each \(z_a\) doubles it, leaving \(C=5\cdot2^{19}\). The 7 budget is still 8. There are 33 terms so far.
+
+In the plane with 3 exponent zero, append
+\[
+ x_j=5^{C+2j}7^{8-j}\quad(0\le j\le8),\qquad
+ y_i=5^{C-i}7^{44\cdot2^{i-1}}\quad(1\le i\le C).
+\]
+The first \(x_j\) exceeds \(z_1\), their successive ratio is \(25/7\), and their accumulated 7 budget is \(8+\sum_{j=0}^8(8-j)=44\). The switch has ratio \(7^{44}/5^{17}>1\). Each \(y_i\) uses the entire current 7 budget. Its 5 exponent is below every \(x_j\)'s, while its 7 exponent is higher. Within each group the exponents move oppositely. All earlier large members contain 3 and the seeds contain 2, 11 or 13. This constructs \(33+9+C\) members.
+
+\section{Reduction to at most three planes}
+Write \(S=A\cap[1,14]\). A seed 1 forces \(A=\{1\}\). Product divisibility allows only primes already present in seeds. Neither 11 nor 13 can enter a large term, since its only possible seed multiple is itself. A prime \(p\) is \emph{available} if it divides some seed but is not a seed. Availability of 5 or 7 requires the seed 10 or 14, respectively, with unit initial exponent. Thus all large even members have form \(2^a3^b\), \(a\ge1\).
+
+If 3 is unavailable, \(b=0\). If 9 is a seed then \(b\le1\), with at most one even member per value. Otherwise availability of 3 requires exactly one of 6 and 12, so the initial 3 budget is one. Seed 6 allows only pure powers of 2 among the even members. With seed 12, a mixed even member must have \(a=1\). In every case there are at most two large even members and at most one mixed one.
+
+\paragraph{Cases with at most two planes.}
+If 3 is unavailable fix its exponent at zero. If 9 is a seed, fix the 3 exponent at 0 or 1. If 3 is available and 9 absent but either 5 or 7 is unavailable, fix that missing exponent at zero. Large odd terms then use at most two planes of dimension at most two. Use constant zero coordinates when needed. Free coordinates start with budget at most one. A mixed even term can double the free 3 budget once. At its first point the first plane has both free coordinates at most 2, hence capacity at most 5 by the next section. Before the second plane there are at most five odd and two even large terms, so each free budget is at most \(2^7\). Its capacity is at most 257. Including up to 14 seeds gives \(14+2+5+257=278\).
+
+\paragraph{The remaining seed case.}
+Now 3, 5 and 7 are available and 9 is absent. The seeds include 10, 14 and exactly one of 6 and 12. Optional seeds are 11, 13 and at most one of 4 and 8. If a pure power of 2 is a seed then no later pure power is possible, giving at most six seeds and large pure powers of 2 in total. A mixed even term must be \(2\cdot3^b\), \(b\ge2\), so it cannot precede the first large odd term. The initial odd budgets \((1,1,1)\) restrict the first odd term to one of \(15,21,35,105\). Denote its exponent vector by \(e\).
+
+Order coordinates \(0,1,2\) by the primes \(3,5,7\). Label each later odd vector by the \emph{first} positive coordinate of \(e\) at which it vanishes. Such a coordinate exists by nondivisibility. A label \(i\) fixes \(v_i=0\) and imposes lower bound \(L_i(p)=1\) on earlier positive coordinates of \(e\), zero on other free coordinates. Only \(e=(1,1,1)\) allows three labels. Outside the labelled points there are at most \(6+1+1=8\) terms.
+
+\section{Capacity and remaining budget on a plane}
+Let \(p,q\) be the free coordinates, \(a\) the first point, and \(V\) the list already used in a plane. Each free coordinate is distinct across its points. Each subsequent point is smaller than \(a\) in at least one coordinate. Its total capacity is therefore at most
+\[
+ n_i=1+a_p-L_i(p)+a_q-L_i(q).
+\]
+For a budget in coordinate \(p\), define
+\begin{align*}
+ A_{i,p}&=\sum\bigl(\{L_i(p),\ldots,a_p\}\setminus\{v_p:v\in V\}\bigr),\\
+ D_{i,p}&=\bigl|\{L_i(q),\ldots,a_q-1\}\setminus\{v_q:v\in V\}\bigr|.
+\end{align*}
+Both are zero for the fixed coordinate \(p=i\). Future contributions at most \(a_p\) have total at most \(A_{i,p}\). Every larger contribution uses a fresh \(q<a_q\), hence occurs at most \(D_{i,p}\) times and at most doubles the budget. Across interleaved labels, performing all additions before all doublings bounds the final coordinate by \((S_p+\sum_i A_{i,p})2^{\sum_i D_{i,p}}\). An unused mixed even term allows one further doubling on 3.
+
+\section{A finite frontier for the upper bound}
+For each \(e\), start with budgets \((1,1,1)+e\), the prior odd list \(V=[e]\), last value \(\operatorname{val}(e)\), and an unused mixed even term. Enumerate \(2\cdot3^b\) with \(2\le b\le S_0\) if still available, or each odd exponent vector \(0\le v\le S\). Require numerical increase and that no earlier odd vector divide the candidate. Update budgets and the last value. Continue as long as at most one label has appeared. Stop a branch when it first activates a second label. Dropping pure powers of 2 and additional seed restrictions enlarges this search. Each first label has finite capacity, the mixed term occurs at most once, and every individual choice is bounded. Thus the frontier is finite.
+
+At the frontier let \(i,j\) be the two labels, \(v\) the first point on \(j\), and \(S^+\) the updated budget. Compute the resources from the old list on \(i\) and \([v]\) on \(j\). Up to activation of a third label the available coordinate budget is at most
+\[
+ U_p=(S_p^++A_{i,p}+A_{j,p})\,2^{D_{i,p}+D_{j,p}+\delta_p},
+\]
+where \(\delta_p=1\) only for coordinate 0 while the mixed term is unused. For a third label \(h\), bound each free coordinate by \(W_p=U_p\), capped at \(r-1\) if a prior pure \(p\)-coordinate power of exponent \(r\) occurs. Then \(n_h=1+\sum_{p\ne h}\max(0,W_p-L_h(p))\) bounds the third capacity. Use zero when there is no third label. The bound on the entire sequence is \(8+n_i+n_j+n_h\), valid even if earlier labels recur. Prefixes stopping sooner use \(8\) plus the capacity of the single active label.
+
+Two finite implementations enumerate the same frontier, one by exponent boxes and the other by integer divisors of the accumulated odd product. They compare terminal records as well as the maxima.
+\tbl{\begin{tabular}{rrrrr}\toprule
+First odd & Prefix states & Second activations & One-label capacity & Upper bound \\\midrule
+15 & 227 & 2766 & 5 & 32 \\
+21 & 41 & 127 & 4 & 18 \\
+35 & 8 & 6 & 4 & 16 \\
+105 & 493 & 5338 & 5 & 2621482 \\
+\bottomrule\end{tabular}}
+For first odd value 105, the bound depends on which two labels occur first.
+\tbl{\begin{tabular}{crr@{\hspace{2em}}crr}\toprule
+Labels & Cases & Bound & Labels & Cases & Bound\\\midrule
+\((0,1)\)&415&10,282&\((1,2)\)&1,033&2,621,482\\
+\((0,2)\)&384&5,162&\((2,0)\)&511&5,162\\
+\((1,0)\)&1,941&5,180&\((2,1)\)&1,054&2,621,482\\\bottomrule
+\end{tabular}}
+In the attaining prefix, label 1 uses \(441,1029,1701\), then the mixed term leaves budget \((20,2,8)\). Label 2 starts at \((20,2,0)\). Capacities are 4 and 21, and \(U=(920,2621440,8)\). Label 0 has capacity at most \(2621449\), giving \(8+4+21+2621449=2621482\). The later pure power \(3^{24}\) returns to label 1, illustrating why the estimate allows interleaving.
+
+\sources
+\sourceentry{https://fomarchive.ugent.be/1999-July/003251.html}{Harvey Friedman, \emph{Enormous Integers / Number Theory}, FOM 50 (1999).}
+\sourceentry{https://fomarchive.ugent.be/2002-February/005176.html}{Harvey Friedman, \emph{Divisibility}, FOM 123 (2002), for the variant restricting large elements.}
+\companion{04-hash14}
+\end{document}

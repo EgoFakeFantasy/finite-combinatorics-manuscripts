@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{10}{The fusible gap above three}{The fusible gap above three}{The fusible gap above three}
+\begin{summary}
+Let \(m(3)\) be the distance from 3 to its next fusible number. We bound its reciprocal by a controlled bad-sequence function on unrooted trees and, independently, by a recursion below a fixed ordinal less than \(\varepsilon_0\). A dyadic grid criterion connects the actual successor to finite fusion trees. A 188-tree prefix makes the first bound apply with size allowance \(i+6\).
+\end{summary}
+
+\section{The successor and the bounds}
+The fusible numbers \(\mathcal F\) form the least set containing 0 and closed under \(x\sim y=(x+y+1)/2\) when \(|x-y|<1\). A representation is a full binary tree of legal fusions with zero leaves. Write \(s(x)\) for the next fusible number and \(m(3)=s(3)-3=2^{-D}\). Erickson, Nivasch and Xu prove well-ordering, closedness, the denominator bound by representation height, existence of a maximum height, and \(s(x)=x+2^{-(h_{\max}(x)+1)}\). In particular \(D=h_{\max}(3)+1\).
+
+Let \(\mathrm{tree}_u(c)\) be the greatest length of a bad sequence of nonempty unlabelled unrooted trees with \(|T_i|\le c+i\), using topological embedding. An embedding maps vertices injectively and edges to paths with disjoint interiors containing no vertex image. Equivalently one prunes leaves and suppresses degree-two vertices. Prune outside the union of the image paths and suppress their internal vertices to see this. Kruskal's theorem and finite branching give the maximum. Write \(\mathrm{tree}_r(c)\) for the rooted meet-preserving version with movable root. Forgetting the root of a meet embedding gives edge paths with the required disjointness. Consequently \(\mathrm{tree}_u(c)\le\mathrm{tree}_r(c)\) by arbitrarily rooting each tree of an unrooted bad sequence.
+\begin{theorem}
+With \(L=1+v_{11}(1)\) from the meek fusible hierarchy, and \(U,\alpha_6\) specified in the final section,
+\[
+ 2^L\ \le\ m(3)^{-1}\ \le\
+ \min\left\{\frac{\log_2(\mathrm{tree}_u(6)+1)-4}{6},\
+            2^{1+U_{\alpha_6}(20)}\right\}.
+\]
+\end{theorem}
+
+\subsection*{The published lower bound}
+In \S7.2 of Erickson--Nivasch--Xu, the successor gap for the meek subclass at 3 has exponent \(L\). Inclusion of the subclass gives \(D\ge L\). Their functions can be recorded using iteration as follows. For \(k\ge1\) set \(\ell_1(k)=y_1(k)=k+2,\ v_1(k)=2k+8\). For \(i\ge2\) put \(m=i+k\) and \(t_a=\ell_{i-1}^{\,a}(1)\). Then
+\[
+\begin{gathered}
+ \ell_i(k)=t_m,\quad y_i(k)=1+\sum_{a=0}^{m-1} y_{i-1}(t_a),\\
+ j_i(k)=t_{m+1},\quad u_i(k)=1+\sum_{a=0}^{m}y_{i-1}(t_a),\quad
+ v_i(k)=u_i(k)+v_{i-1}(j_i(k)).
+\end{gathered}
+\]
+This exceeds the earlier nine-arrow threshold reported in OEIS A188545. Indeed \(\ell_2(k)=2k+5\) and \(\ell_3(k)=6\cdot2^{k+3}-5\). Induction gives \(\ell_i(k)>2\uparrow^{i-2}(k+3)\) for \(i\ge3\). For \(i\ge4\) the first iterate exceeds \(2\uparrow^{i-3}4=2\uparrow^{i-2}3\), and each of the remaining \(i+k-1\) iterates increases that final argument by at least one. Also \(v_i(k)>\ell_i(k)>k\) by induction from \(j_i(k)>\ell_i(k)\). Thus \(j_{11}(1)=\ell_{10}^{13}(1)>2\uparrow^9 15\), and \(v_{11}(1)>\ell_{10}(j_{11}(1))>2\uparrow^9 16\). The upper bounds below use the full set \(\mathcal F\).
+
+\section{A complete dyadic grid test}
+Set \(G_k=2^{-k}\N\), including zero, for \(k\ge1\), and \(\delta=2^{-k}\). Every genuine gap has endpoints \(a,a+g\), where \(g=2^{-d}\) and \(a\) is an integer multiple of \(g\) by the denominator and successor theorems. A nonfusible grid point lies inside a genuine gap, by closedness, unboundedness and well-ordering. Its gap must have \(g>\delta\), since otherwise the point would also lie on the finer \(g\)-grid. Both endpoints of that gap are therefore on \(G_k\). In consequence an open grid cell containing a fusible number has both endpoints fusible.
+
+\begin{lemma}
+A point \(z\in\mathcal F\cap G_k\) has a legal representation entirely on \(G_k\). Furthermore \(3+2^{-k}\in\mathcal F\) exactly for \(k\le D\).
+\end{lemma}
+\begin{proof}
+Induct on \(z/\delta\), using a leaf for zero. Write \(z=x\sim y,\ x\le y\). Legality gives \(x,y<z\). Since \(x+y=2z-1\) is on the grid, either both children are on it or neither is. In the latter case round \(x\) up to \(X\) and \(y\) down to \(Y\). Both are fusible by the cell property and \(X+Y=x+y\). If \(X\le Y\) the distance decreases. If \(X>Y\) the original points occupied the same open cell and the new distance is \(\delta<1\). The rounded children are still smaller than \(z\), so induction applies. The converse follows from the definition of fusion.
+
+For \(k>D\) the test point is inside the successor gap. At equality it is the successor. For \(k<D\) the successor lies in the open cell just above 3, whose right endpoint must then be fusible.
+\end{proof}
+Thus \(D\) is one less than the first failed grid test. At index \(j_k=3\cdot2^k+1\), a grid representation \(T_k\) has height at most \(j_k\), since each edge decreases the value by at least \(\delta\). Put \(e_k=j_k+1,\ C_k=2^{e_k}\). Then \(|T_k|\le C_k-1,\ e_{k+1}=2e_k-2,\ C_{k+1}=C_k^2/4\).
+
+\subsection*{The small grids}
+For \(Q=2^k\), let \(f(0)=0\) count internal vertices and use infinity for an unattainable index. At \(j>0\), sorted child indices are precisely \(a=j-Q/2-r,\ b=j-Q/2+r\) for \(0\le r\le\min(j-Q/2,Q/2-1)\). They are smaller than \(j\), so
+\[
+ f(j)=\min_r(1+f(a)+f(b)).
+\]
+The recurrence minimizes among grid representations. Backtracking gives a directed acyclic graph of chosen pairs. Unfold shared subtrees when counting nodes. Exact rational evaluation checks the chosen splits.
+\tbl{\begin{tabular}{rrrrr}\toprule
+$k$ & $j_k$ & Internal vertices & All vertices & Nonzero DAG entries \\\midrule
+7 & 385 & 64 & 129 & 11 \\
+8 & 769 & 65 & 131 & 13 \\
+9 & 1537 & 67 & 135 & 15 \\
+10 & 3073 & 70 & 141 & 16 \\
+\bottomrule\end{tabular}}
+The first two witnesses will start the tree construction, and the third already implies \(D\ge9\).
+
+\section{Reflecting value by an unrooted embedding}
+A meet embedding of legal full binary fusion trees makes the value nondecreasing. Induct at the source root. The two child images lie in distinct branches at the image root, upward movement increases the value, and fusion is coordinatewise monotone. A moving root only increases the available target value. Delete the original leaves and retain the internal tree \(A(T)\), which may have unary vertices. It has \((|T|-1)/2\) vertices. Its value is recovered by \((1+\text{sum of child values})/2\), supplying zero for every missing child. The same induction proves monotonicity for internal trees. A terminal internal vertex has value \(1/2\), at most any target internal value. If there is no two-child vertex the tree is a unary chain of value below 1. With just one, its child chains give value below \(3/2\), and unary ancestors keep it below \(3/2\). Thus value greater than 3 requires at least two such vertices.
+
+A general two-marker encoding of two nontrivial binary rooted trees uses adjacent degree-five and degree-four vertices. Attach the second tree and three leaves to the first marker, the first tree and two leaves to the second. An embedding fixes both markers by degrees, separates the two branches, and the incoming marked path forces a rooted meet embedding in each. Conversely join two rooted embeddings along their incoming paths. This construction uses seven additional vertices.
+
+For the tighter bound take \(B=Y(a,b)\), a root with arms of lengths \(1\le a\le b\), and \(A=A(T)\) of value above 3. Form \(P(A,B)\) by attaching \(A,B\) and two new leaves to one new center. The size is \(|A|+4+a+b\). Its unique degree-four vertex must map to the corresponding center. The source branches use distinct outward directions. In each branch the occupied incoming path forces a rooted embedding, since child paths cannot return through that direction and must stay separate. \(A\), with at least two forks, cannot enter the single-fork \(B'\) or a leaf. Thus \(A\) maps into \(A'\) and \(B\) into \(B'\). The latter requires \(a\le a',b\le b'\). In particular distinct decreasing values \(3+2^{-k}\) prevent any forward embedding across grid stages.
+
+\section{Rows of trees and the initial 188 terms}
+Suppose a family has size \(S+a+b\) and an embedding requires both sorted arm lengths to increase weakly. Starting with allowance \(t\ge S+2A\), use short arms \(a=A,\ldots,1\). At a row starting with allowance \(u\), let \(b=u-S-a,\ldots,a\). The row length \(\ell=u-S-2a+1\) is followed by \(2\ell+2\) at the next row. Hence the total is
+\[
+ (\ell_0+2)(2^A-1)-2A\ \ge\ 2^A-1.
+\]
+Within a row the long arm decreases, and between rows the short arm decreases.
+
+For \(d\ge5\) let \(P_d(a,b)\) be a degree-\(d\) center with \(d-2\) unit arms and two arms of lengths \(a,b\). Its size is \(d-1+a+b\). In \(Q_j(a,b)\), \(j=2,3\), arrange \(j\) degree-four centers along a path. Attach three leaves to each end and two to each intermediate center, extending two leaf arms at one end to lengths \(a,b\). The size is \(3j+a+b\). At fixed \(j\) an embedding bijects the centers and preserves or reverses their path, since no image edge can pass through another center image. If the chosen end maps to an unextended end, both source arms must have length one. In every case the two arm inequalities follow. The same inequalities hold for \(P_d\) at fixed \(d\).
+
+\tbl{\begin{tabular}{lrrrrr}\toprule
+Family & Start & \(S\) & \(A\) & Length & Next allowance\\\midrule
+One degree-six star&7&---&---&1&8\\
+\(P_5\)&8&4&2&5&13\\
+\(Q_3\)&13&9&2&5&18\\
+\(Q_2\)&18&6&6&177&195\\\bottomrule
+\end{tabular}}
+Between families the maximum degree decreases and then the number of degree-four vertices decreases. None of these trees enters a later one-marker tree. The prefix has 188 terms under allowance \(6+i\). Its 17,578 ordered pairs can also be checked directly.
+
+\section{The unrooted tree bound}
+At \(k=7\), \(|A|=64,\ S=68\). With \(t=195,A=63\) the first row has length two and the stage contributes \(2^{65}-130\) trees. The next allowance is \(2^{65}+65\). At \(k=8\), \(|A|=65,\ S=69\). Choose \(A=1540=2e_8\), yielding at least \(2^{1540}-1\) terms. Since \(e_9=1538\), the next allowance is at least \(C_9+4e_9+8\).
+
+For each \(9\le k\le D\), take the grid representation from the lemma. If \(t\ge C_k+4e_k+8\), then \(S=|A(T_k)|+4\le C_k+3\) allows \(A=2e_k\). This adds at least \(C_k^2-1\) terms. Since \(C_{k+1}=C_k^2/4,\ e_{k+1}=2e_k-2\), and \(C_k^2/4+8e_k\le C_k^2-1\) for \(e_k\ge4\), the next allowance satisfies the induction. The last stage alone gives
+\[
+ \mathrm{tree}_u(6)\ge C_D^2-1=2^{6\cdot2^D+4}-1.
+\]
+Rearranging yields the first upper bound. To see that \(\mathrm{tree}_u(c+1)\ge\mathrm{tree}_u(c)+1\), take a copy of the first tree of an extremal sequence, add a leaf, and prepend this larger tree. The new tree fits, is larger than the old first one, and an embedding into any later tree would also embed the old first tree there. This gives strict increase from parameter 6 to 140 and 295.
+
+\section{A fixed ordinal bound}
+This argument uses the full grid trees \(T_2,\ldots,T_D\). Their values decrease strictly and are all below \(7/2\). Their Strahler ranks are at most six. Indeed a leaf has rank zero, two equal child ranks increase by one, and unequal ranks give the larger one. Rank at least \(r\) admits the perfect binary tree of height \(r\) by induction, either inside a child or by joining two ranks \(r-1\). Its fusion value is \(r/2\), and embeddings preserve the value inequality.
+
+At each internal vertex call the edge to the smaller-value child light, breaking ties arbitrarily. A light edge decreases value by at least \(1/2\) and every edge by \(2^{-k}\). Thus a root path has length at most \(j_k\) and at most six light edges. The light/heavy word specifies the vertex, giving
+\[
+ |T_k|\le\sum_{\ell=0}^{j_k}\sum_{r=0}^6\binom{\ell}{r}
+       =\sum_{r=0}^6\binom{j_k+1}{r+1}\le7(j_k+1)^7 .
+\]
+
+\subsection*{An order-reflecting word code}
+Let \(X_0\) be the one-point order and \(X_{r+1}=X_r^*\), with Higman's subsequence order on words over an ordered alphabet. For a tree of rank at most \(r\ge1\), follow a child of greatest rank to a leaf and list the side trees along the path, in order, as letters of \(X_{r-1}\). Each side tree has rank at most \(r-1\). A matched subsequence embeds by matching the corresponding spine vertices, attaching the embedded side trees and mapping the last leaf to the final leaf. Meets between side branches occur at the matched spine vertices. For \(r=0\) use the unique element. This code reflects order and takes the tree sequence to a bad sequence in \(X_6\).
+
+Represent types as finite tagged sums \(E\) of finite products \(P\) of factors \(A^*\), recursively on the alphabet type. Empty products denote a point and empty sums the empty type. Let \(\sigma\) count sum, product and star nodes. For an element, \(\nu\) counts one node for its sum tag, one for its product wrapper, and one for each word wrapper, plus the recursively measured sizes of all letters. Thus \(X_0\) has syntax size 2 and \(X_6\) has size 20. The spine code has \(\nu\le3|T|\) by induction, since the outer wrappers cost at most three and side trees are disjoint. With \(\mathbin{\#}\) denoting natural sum, put
+\[
+ \gamma(P)=\mathop{\#}_{A^*\text{ in }P}\omega^{\alpha(A)},\qquad
+ \alpha(E)=\mathop{\#}_{P\text{ in }E}\omega^{\gamma(P)} .
+\]
+These ordinals are below \(\varepsilon_0\). If \(N(\beta)\) counts occurrences of \(\omega\) in the Cantor normal form tree, with coefficients represented by repeated summands and \(N(0)=0\), then \(N(\alpha(E))\le\sigma(E)\) by structural induction.
+
+\subsection*{The residual after one word}
+For \(x\in E\), reflect the residual \(\{y:x\not\le y\}\) into a new type \(R(E,x)\). Other sum branches remain. In the chosen branch tag \(y\) by its first failed product coordinate. There the word \(a_1\cdots a_\ell\) of \(x\) must be nonempty. Greedy matching in the word of \(y\) matches \(p<\ell\) letters, giving
+\(w_0b_1w_1\cdots b_pw_p\). Every letter of \(w_j\) fails to dominate \(a_{j+1}\). Encode each such block in \(R(A,a_{j+1})^*\) recursively and each matched \(b_j\) in \(A\). Retain the other coordinates. Distribute the sums over the products, tagging by the failed coordinate, \(p\), and the branches chosen for matched letters. A unit branch has empty residual. Comparable outputs have identical tags. Recursive reflection on blocks, comparison of matched letters, and concatenation imply the original comparison.
+
+Each replacement block has star weight smaller than the lost \(\omega^{\alpha(A)}\). The product weight of each selected matched-letter branch \(P'\) satisfies
+\(\gamma(P')<\omega^{\gamma(P')}\le\alpha(A)<\omega^{\alpha(A)}\). A finite natural sum of such smaller weights remains below the lost power of \(\omega\). Thus every replacement product has smaller \(\gamma\), so the finite sum of the resulting branch ranks is below the lost \(\omega^{\gamma(P)}\). Strict monotonicity of natural sum with unchanged branches proves \(\alpha(R(E,x))<\alpha(E)\). Star depth never increases.
+
+\newpage
+\subsection*{Controlling both syntax and future elements}
+Let \(M(E,x)=4+4M_*\), where \(M_*\) is the maximum of 1 and all \(M(A,a)\) for letters in all star coordinates of the selected product. The residual map sends \(y\) to size at most \(M(E,x)(\nu(y)+1)\). For a failed word, let \(S\) be the total size of its letters and \(O\) that of other factors. Each unmatched letter costs at most \(2M_*\) times its old size. Matched letters keep their contents, and the number of new block wrappers is at most one plus the number of letters. The total is at most \(3+O+(2M_*+1)S\), compared with the old \(3+O+S\). Unchanged branches obey the same bound.
+
+Define \(R_0(B)=B+8,\ R_{d+1}(B)=2^{(B+R_d(B)+10)^4}\). For \(\sigma(E),\nu(x)\le B\) and star depth at most \(d\), both \(\sigma(R(E,x))\) and \(M(E,x)\) are bounded by \(R_d(B)\). At depth zero only one unit branch disappears. For the induction, there are at most \(B\) failed coordinates, \(B\) nonfull prefix lengths, and \(B\) branch choices for each of at most \(B\) matched letters. At most \(B^{B+2}\) branches arise, each of size at most
+\[
+ 1+B+(B+1)(1+R_d(B))+B^2\le10(B+R_d(B)+1)^2.
+\]
+Old branches have total size at most \(B\). With \(K=B+R_d(B)+10\), both the branch count and this last quadratic factor are at most \(2^{K^2}\), which gives the claimed \(2^{K^4}\) bound in total. The bound for \(M\) follows from its definition.
+
+Set
+\[
+ f(b)=21(3\cdot2^b+2)^7,\quad B(b)=b+b f(b)+10,\quad
+ q(b)=b+1+2bR_6(B(b)).
+\]
+The original \(k\)th code has size at most \(f(k)\). Before index \(i\), maintain \(b\ge\max(\sigma(E),p,i)\) and bound every future code at index \(j\) by \(p f(j)\). Initially \(E=X_6,\ p=1,\ i=2,\ b=20\). The chosen element has size at most \(bf(b)\). After reflection set \(p'=2M(E,x)p,\ i'=i+1,\ b'=q(b)\). The preceding estimates maintain the invariant and give \(N(\alpha(R(E,x)))\le b'\).
+
+Finally let \(\alpha_0=1,\ \alpha_{r+1}=\omega^{\omega^{\alpha_r}}\), so \(\alpha(X_6)=\alpha_6\). Define for \(\alpha<\varepsilon_0\)
+\[
+ U_\alpha(b)=\max\bigl(\{0\}\cup
+ \{1+U_\beta(q(b)):\beta<\alpha,\ N(\beta)\le q(b)\}\bigr).
+\]
+Only finitely many normal forms have a fixed bound on \(N\), and ordinal descent makes the recursion well-defined. Each of the \(D-1\) actual grid trees decreases the rank within the stated control. Therefore \(D-1\le U_{\alpha_6}(20)\), proving the second upper bound. Determining the exact successor would require the value of \(D\).
+
+\sources
+\sourceentry{https://lmcs.episciences.org/9850}{Jeff Erickson, Gabriel Nivasch and Junyan Xu, \emph{Fusible Numbers and Peano Arithmetic}, LMCS 18(3), article 6 (2022), Lemmas 2.3, 2.4, 2.12, Corollary 2.7 and \S7.2.}
+\sourceentry{https://oeis.org/A188545}{OEIS A188545, historical comparison for the gap exponent.}
+\cao{\S\S21.14 and 21.24, Definitions 21.46, 21.48, 21.76, 21.77(3) and 21.84}
+\companion{10-fusible3}
+\end{document}

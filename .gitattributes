@@ -1,0 +1,7 @@
+* text=auto
+originals/*.md -text
+*.pdf binary
+*.tex text eol=lf
+*.sty text eol=lf
+*.py text eol=lf
+*.json text eol=lf
