@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{25}{An exact descent recurrence for the Mahler norm}{An exact descent recurrence for the Mahler norm}{Mahler-norm descent}
+\begin{summary}
+For strictly decreasing Cantor normal forms with Mahler norm at most \(8+i\), we compute the maximum final index as \(D_{10}(1023)-9\), where \(D_k\) is an explicit finite recursion.
+\end{summary}
+
+\section{The greedy descent}
+Work below \(\varepsilon_0\) with repeated summands in Cantor normal form; products such as \(\omega^\omega\cdot 2\) use coefficients on the right. Put \(M(0)=0\) and \(M(\sum_j\omega^{\alpha_j})=\sum_j2^{M(\alpha_j)}\). At each budget \(t=8+i\) choose the greatest allowable ordinal strictly smaller than its predecessor (unrestricted at the first step). A bounded norm permits only finitely many forms, since each exponent has strictly smaller norm than its containing term and the number of summands is bounded. The greedy descent terminates by well-foundedness. If a competing descent has reached an ordinal at most the current greedy one, its next ordinal is eligible for the next greedy choice. Induction therefore bounds its length by that of the greedy descent.
+
+\section{An entire lower-degree block}
+Let \(D_k(t)\) be the next budget after completely running the greedy descent below \(\omega^k\) from budget \(t\), including zero. For natural numbers \(D_1(t)=2t+1\). In passing from \(k\) to \(k+1\), a copy of \(\omega^k\) costs \(c=2^k\). Start with coefficient \(a=\lfloor t/c\rfloor\) and residual allowance \(r=t-ac\). For each coefficient \(a,a-1,\ldots,0\), replace \(r\) by \(D_k(r)\), adding \(c\) before the following block if one remains. The last \(r\) is \(D_{k+1}(t)\). This follows because all tails of a fixed leading coefficient precede the first term of the next lower coefficient. Reducing it releases exactly \(c\) units of capacity.
+
+Below \(\omega^\omega\), a first budget \(t\ge1\) permits no exponent above \(\lfloor\log_2 t\rfloor\). Later ordinals are smaller than the first and hence remain in the same degree range. The corresponding next budget is \(D_{1+\lfloor\log_2 t\rfloor}(t)\).
+
+\section{Entering the final block}
+At budgets \(8,9,10\) the greatest eligible ordinals are respectively
+\[
+              \omega^{\omega+1},\qquad \omega^\omega\cdot2+1,\qquad \omega^\omega\cdot2.
+\]
+Indeed the largest exponent of norm at most three is \(\omega+1\). After the first term, the largest exponent available is \(\omega\), of cost four per copy. At budget 11 one copy remains; its tail starts below \(\omega^\omega\) at residual budget 7. Its first term has degree at most two. The next residual budget is \(D_3(7)=1019\): the two lower blocks give \(D_2(3)=11\) and then \(D_2(15)=1019\). Releasing the last copy gives full budget 1023, with maximum finite exponent nine. Thus the first unused budget after the final zero is \(D_{10}(1023)\). The number of terms is \(D_{10}(1023)-8\); the maximum zero-based index asked for is one smaller.
+
+\sources
+\cao{sec.~20.17}
+\sourceentry{https://backoffice.biblio.ugent.be/download/547549/547575}{A. Weiermann, the Mahler norm, sec.~2.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/25-cwfm8}{Computational companion and finite checks.}
+\end{document}

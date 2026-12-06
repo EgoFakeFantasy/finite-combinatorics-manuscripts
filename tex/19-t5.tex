@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{19}{Counting the vertices of the fifth preorder tree}{Counting the vertices of the fifth preorder tree}{The fifth preorder tree}
+\begin{summary}
+In Friedman's ordered tree \(T[k]\), a vertex below level \(k\) has as many children as its preorder number. We give an exact composition for the number of vertices of \(T[5]\), locate it between adjacent power towers, and certify the first 1,024 fractional binary digits of a specified iterated logarithm.
+\end{summary}
+
+\section{Counting a subtree}
+Number the vertices from one in depth-first preorder, with the root at level zero. Write \(F_h(t)\) for the first unused number after the subtree of remaining height \(h\) whose root has number \(t\). Its children occupy \(t\) consecutive subtrees, so induction on \(h\) gives
+\[
+ F_0(t)=t+1,\qquad F_{h+1}(t)=F_h^{\circ t}(t+1),\qquad |T[k]|=F_k(1)-1.
+\]
+Equivalently, pop the rightmost height from a stack, pushing \(t\) copies of its predecessor when it is positive. This visits exactly those subtrees in their order. The first five sizes are \(1,2,4,14,22539988369406\).
+
+Put \(G(t)=(t+2)2^t-1\). Then \(F_1(t)=2t+1\), \(F_2=G\), and \(F_3(t)=G^{\circ t}(t+1)\). Since \(F_5(1)=F_4(2)=F_3(F_3(3))\), the three steps from 4 are \(95,D=97\cdot2^{95}-1,X=G(D)\). Thus
+\[
+                         |T[5]|=G^{\circ X}(X+1)-1 .
+\]
+\section{Recovering a fractional part}
+Let \(x_0=X+1,\ x_{j+1}=G(x_j),\ w_j=x_j-1\), and \(L_j=\log_2^{\circ j}w_j\). Set \(A=x_0+D+101,\ q=(D+2)/2^{101}\). We claim
+\[
+             0<L_X-A-\log_2q<5/x_0<2^{-D-99}.
+\]
+Indeed \(L_1=x_0+\log_2(x_0+2-2^{1-x_0})\), which exceeds \(x_0+\log_2 x_0=A+\log_2 q\) by less than \(4/x_0\), using \(\ln2>1/2\). For \(j\ge1\), write \(\log_2w_{j+1}=w_j+\delta_j\), where
+\(\delta_j=1+\log_2(w_j+3-2^{-w_j})\le2\sqrt{w_j}\).
+For \(w\ge64\), putting \(k=\lfloor\sqrt w\rfloor\) gives \(w+3\le(k+1)^2+2\le2^k\) by induction. Also \(w_{j+1}\ge4w_j\). All intermediate logarithms exceed 2 by induction. In the derivative of the \(j\)-fold logarithm the factors after the first are therefore less than one. The mean value theorem gives
+\(0<L_{j+1}-L_j<4/\sqrt{w_j}\). Their sum is less than \(8/\sqrt{w_1}<1/x_0\), since \(w_1>x_0 2^{x_0}\) and \(64x_0<2^{x_0}\). The last inequality of the claim follows from \(D+2>5\cdot2^{99}\).
+
+\clearpage
+\section{Tower height and a rational certificate}
+With \(H(1)=2,\ H(n+1)=2^{H(n)}\), we have \(H(5)<A<A+1<H(6)\) since \(D>65536\) and \(2D+1<2^{65536}\). Also \(1<q<8/5\), so \(A<L_X<A+1\). Raising two to the power \(X\) times gives
+\[
+                       H(X+5)<|T[5]|<H(X+6).
+\]
+For the finer certificate take \(z=(r-1)/(r+1)\) for \(r=q,2\). Sum the first 400 terms \(2z^{2k+1}/(2k+1)\) of \(\ln r\), rounding each down to a multiple of \(2^{-1100}\). The remaining series is at most \(2z^{801}/[801(1-z^2)]<2^{-1100}\). The resulting rational intervals, divided in opposite endpoint order and enlarged at the top by \(2^{-1100}\), enclose \(L_X-A\). The companion checks that both endpoints give the same integer on multiplying by \(2^{1024}\) and taking the floor, and obtains the following hexadecimal integer \(P\), written most significant digit first:
+\begin{center}\scriptsize\ttfamily
+9993e355a4e536435c902fd2189e7d267e852bf45dca7fa1294b991fe9aea52f\\
+46084a18affa2e4ab09fd3f90335d3fab668341847236b20b02ca5718e603735\\
+55803641cf6a6867a0827a1f4e750ee7e5abd0d2854c5b70321e4f0dd5509d6f\\
+b7bb1164e5f09de16ef37276b28477b6d85104541602e570b785e077d6dd52da
+\end{center}
+In particular \(P/2^{1024}<L_X-A<(P+1)/2^{1024}\).
+
+\sources
+\cao{sec.~19.4, Theorem 19.6}
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt112201-167h1l6.pdf}{H. Friedman, \emph{Lecture Notes on Enormous Integers} (2001), Theorem 6.2.}
+\sourceentry{https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt.12pt.6_1_00-23kmig3.pdf}{H. Friedman, \emph{Enormous Integers in Real Life} (2000), Theorem 5.2.}
+\sourceentry{https://oeis.org/A147870}{OEIS A147870, elimination algorithm and initial values.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/19-t5}{Computational companion and finite checks.}
+\end{document}

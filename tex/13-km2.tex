@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{13}{A two-row capacity bound for regressive Ramsey pairs}{A two-row capacity bound for regressive Ramsey pairs}{Regressive Ramsey pairs}
+\begin{summary}
+For positive labels the least endpoint forcing six min-homogeneous vertices is between \(327677\) and \(1529008095229\). We retain Caicedo's lower bound. The upper bound uses two rows of a bad coloring simultaneously, followed by an exhaustive exclusion in a finite relaxation.
+\end{summary}
+
+\section{Two rows and a compression}
+Let \(g(k,m)\) be the least \(N\) such that every coloring \(f(x,y)<x\) of pairs \(m\le x<y\le N\) by nonnegative integers has \(k\) vertices on which each row is constant above its diagonal. Since vertex 1 has only color zero, \(\mathrm{KM}_2(6)=g(6,1)=g(5,2)\). We use Caicedo's \(g(4,3)=37\) and his \(g(5,2)\ge5\cdot2^{16}-3\).
+
+Suppose \([2,N]\) avoids a good five-set. The two classes of row 2 each avoid good four-sets. Let \(A\) contain 3, and write \(b=\min B\) for the other class. If \(B\) is empty then \(N\le36\); otherwise \(b\le37\). A nonempty set with no good triple has at most \(\min S+1\) points: all edges from its minimum must have distinct colors. Count such classes in order of first appearance, allowing all of an opened class to be counted immediately. If \(T\) is the current virtual endpoint plus two, each next minimum is at most \(T-1\) and its class adds at most \(T\), so \(T\) at most doubles. Counting \(2,3,b\) first gives \(N+2\le6\cdot2^{3+b}\) if \(b\le18\).
+
+For \(19\le b\le37\), \(|A|\le34\). Otherwise map its first 35 vertices increasingly to \([3,37]\). Labels below \(b\) remain fixed. At a new label \(i\ge b\) there are at most \(37-i\le i\) outgoing edges; injectively rename the colors used in that row into \([0,i-1]\). Every row equality is preserved, contradicting \(g(4,3)=37\). Thus \([b,N]\) has at most \(37-b\) holes outside \(B\). Let \(u\) be its second \(B\)-vertex when one exists; \(u\le38\). With fewer than two the endpoint is at most 37.
+
+If \(b=37\), then \(A=[3,36]\). For each \(x\ge37\), compress the last point of \(A\cup\{x\}\) to 37. A good four-set has to contain \(x\), giving a triple \(a<d<c\) in \(A\) extendible by \(x\). Assign one such triple to each \(x\). Two points assigned to it with the same row-\(c\) color would give a good five-set. Therefore \(N\le36+36\binom{34}{3}\). If \(b=36,u=38\), then \(A=[3,35]\cup\{37\}\). For each \(x\ge38\) send \(37,x\) to \(36,37\), relabeling the single outgoing edge at the compressed penultimate point if necessary. The identical triple argument gives \(N\le37+37\binom{34}{3}\).
+
+\section{The capacity process}
+In row \(b\) on \(B\), the class of \(u\) contains at most \(u\) other points, called marks. Their colors in row \(u\) are all different; two equal ones produce a good four-set with \(b,u\). There are at most \(b-1\) other row-\(b\) classes. For \(19\le b\le35\), first counting all possible marks and holes and then these classes gives \(N+2\le(40+38)2^{34}\). Only \(b=36,u=37\) remains.
+
+Set \(J=35,\ R=37\). Record \(j\) ordinary classes opened and \(r\) marks seen, in order of their actual first points. Start \(j=r=0,\ T=D=40\); the roots, earlier labels and all possible holes fit within virtual endpoint 38. At the first point of an ordinary class, pre-count its complete capacity. At a mark, pre-count its associated row-\(u\) class for the second estimate. The possible updates are
+\[
+ (j,r,T,D)\longmapsto (j+1,r,2T,D)
+ \quad\hbox{or}\quad (j,r+1,T+1,D+T).
+\]
+Indeed a mark has label at most \(T-1\), and its row-\(u\) class, like each ordinary class, avoids a good triple. All labels before the next event have already been counted or pre-counted in the first estimate. In the second estimate the \(r\) distinct identified classes together with the base allowance fit in \(D\). Counting the remaining row-\(u\) classes by their first labels gives the second of
+\[
+ N+2\le(T+R-r)\,2^{J-j},\qquad N+2\le D\,2^{R-r}.
+\]
+The first puts every remaining addition before all remaining doublings. At the end \(T\ge N+2\).
+
+For a target \(K\), recursively reject a state if either right-hand side is below \(K\); otherwise accept if \(T\ge K\), and otherwise take the disjunction of available children, with \(j<J,r<R\). This terminates because \(j+r\) increases. Every real bad coloring with \(N+2\ge K\) supplies an accepted path. The included integer recursion and a separate Pareto-frontier traversal accept \(1529008095230\) and reject \(1529008095231\). The latter excludes \(N\ge1529008095229\). All other branches have smaller bounds. Hence
+\[
+ 327677\le g(5,2)\le1529008095229 .
+\]
+The accepted target belongs to the relaxation only. The upper endpoint improves the bound \(41\cdot2^{37}-1\) in Caicedo's Theorem 7.1; the exact endpoint and historical priority are undetermined.
+
+\sources
+\cao{sec.~20.9}
+\sourceentry{https://doi.org/10.1016/0168-0072(87)90074-1}{A. Kanamori and K. McAloon, \emph{On G\"odel incompleteness and finite combinatorics}.}
+\sourceentry{https://doi.org/10.1016/j.ejc.2009.07.010}{A. E. Caicedo, \emph{Regressive functions on pairs}, Facts 5.3, Remark 5.6 and Theorems 6.1, 7.1.}
+\sourceentry{https://caicedoteaching.wordpress.com/2009/08/31/496-regressive-functions-on-pairs/}{A. E. Caicedo, course notes (2009), including bounds for the auxiliary four-point problem.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/13-km2}{Computational companion and finite checks.}
+\end{document}

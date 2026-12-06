@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{23}{Row-colouring bounds for the sine principle \(\mathrm{SP}(2,4)\)}{Row-colouring bounds for the sine principle}{The sine principle}
+\begin{summary}
+The sine principle on quadruples reduces to a Ramsey problem with row-dependent palettes. A block construction and two successive row restrictions give explicit lower and upper bounds for the least forcing endpoint.
+\end{summary}
+
+\section{From sine values to rows}
+At positive row \(i\) put \(q_i=2\cdot4^i\). For an increasing list of rationals \(a_i\), record the interval containing \(\sin(a_i a_j)\), \(j>i\), in a partition of \((-1,1)\) into \(q_i\) half-open intervals of width \(4^{-i}\). The endpoints \(\pm1\) cannot occur for rational products. Points of a common cell differ by strictly less than \(4^{-i}\). Thus a four-set on which each row is constant gives \(\lvert\sin(a_i a_j)-\sin(a_i a_k)\rvert<4^{-i}\) for every triple \(i<j<k\) of the four-set. Conversely, choose \(q_i\) interior targets separated by strictly more than \(4^{-i}\); this is possible since \((q_i-1)4^{-i}<2\). For any finite row colouring, choose increasing positive reals inductively. Rational independence of the earlier \(a_i\) makes the continuous flow \(t(a_1,\ldots,a_{j-1})\) dense modulo \(2\pi\), with arbitrarily late visits. Take \(a_j=t\) in prescribed open sine neighbourhoods and outside the rational span of its predecessors. Finally approximate the entire list by rationals, preserving its order and the strict separations. A bad colouring therefore gives a bad rational list of the same length.
+
+\section{Eight blocks}
+Let \(H(t)=t+1+q_t,\ \ell_1=2\), and
+\(\ell_{h+1}=H(\ell_h)-(8-h)\) for \(1\le h\le8\).
+Colour the edges from 1 to \([\ell_h,\ell_{h+1})\) by \(h\). In a block give each same-block successor a distinct private colour and reserve one further distinct colour per later block. At its first row the same-block successors number \(q_{\ell_h}-(8-h)\); later rows have greater budgets. A constant three-edge fan from a vertex other than 1 must go to a single later block. Within that block no three points are min-homogeneous, since the first two outgoing edges differ. The same obstruction applies to a four-set containing 1. Hence \(\mathrm{SP}(2,4)\ge\ell_9\).
+
+\clearpage
+\section{Counting the available classes}
+In a bad colouring each row-1 class contains no min-homogeneous triple, so a class starting at \(x\) has at most \(1+q_x\) points. Ordered by first occurrence, the first point outside the first \(h\) classes is at most two plus their total capacities. Thus adding a class with first point bounded by \(v\) raises this bound by at most \(1+q_v\), even for interlaced classes. The first unused position bounds the forcing endpoint.
+
+Let \(T\) be the first vertex outside the row-1 class of 2. If none exists, the list has length at most \(34\); otherwise \(T\le35\). For \(T\le28\), the first two classes have capacities \(1+q_2,1+q_T\), leaving six classes starting at an endpoint bounded by \(36+q_T\). This gives \(H^{\circ6}(36+q_{28})\).
+
+For \(T\ge29\), consider row 2 on the entire suffix after 2. Its colours up to \(T-1\) must all differ, since these vertices share the row-1 colour of 2. In each row-2 class a min-homogeneous triple, together with 2, would be a good four-set. Each class already opened at \(y=3,\ldots,T-1\) has room for at most \(q_y\) more points. There are \(35-T\) remaining colours, giving a forcing endpoint at most \(H^{\circ(35-T)}(B(T))\), where \(B(T)=T+\sum_{y=3}^{T-1}q_y\). Since \(B(T+1)\le H(B(T))\), this is largest at \(29\). Finally \(B(29)=192153584101141149>36+q_{28}\), proving
+\[
+             \ell_9\le\mathrm{SP}(2,4)\le H^{\circ6}(192153584101141149).
+\]
+
+\sources
+\cao{sec.~20.23}
+\sourceentry{https://www.jstor.org/stable/20534911}{A. Bovykin, the sine principle, Definition 1 and Lemma 2.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/23-sp24}{Computational companion and finite checks.}
+\end{document}

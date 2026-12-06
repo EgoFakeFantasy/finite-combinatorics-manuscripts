@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{28}{The sandwiched Goodstein descent from four}{The sandwiched Goodstein descent from four}{The Goodstein descent from four}
+\begin{summary}
+After its first step, the sandwiched Goodstein process from four is precisely a classical hereditary-base descent. We give an exact recursion for its length and a separate, explicit lower bound.
+\end{summary}
+
+\section{After the first step}
+Use the sandwiched Ackermann normal forms and base change of Fern\'andez-Duque and Weiermann. The starting expression in base 2 is \(A_1(2,0)\); changing base and subtracting one gives \(A_1(3,0)-1=3^{27}-1\). For \(0<m<A_1(k,0)\) the first sandwich index must be zero. After taking the greatest \(b\) with \(k^b\le m\), the threshold \(k^{k^b}\ge k^{b+1}>m\) terminates the sandwich. Recursive exponents and remainders remain below the threshold. The resulting expression is the hereditary base-\(k\) representation. Base change is strictly order-preserving and carries the threshold itself to \(A_1(k+1,0)\). Induction therefore keeps all subsequent terms in this classical regime. The length sought is one plus the number of classical steps from \(3^{27}-1\) in base 3 to zero.
+
+\section{A recursion for the exact terminal base}
+For an ordinal in hereditary Cantor normal form below \(\varepsilon_0\) whose coefficients are all less than \(k\), let \(\operatorname{ev}_k\) evaluate the form at \(k\), and let \(h_k(t)\) be the ordinal obtained from the hereditary base-\(k\) expansion of \(t\) by replacing \(k\) by \(\omega\). Define \(C_\alpha(k)\) as follows. Set \(C_0(k)=k+1\). For \(\alpha>0\), start with \(b=k+1\). For \(t=0,\ldots,\operatorname{ev}_{k+1}(\alpha)-1\), in increasing order, apply the map \(C_{h_{k+1}(t)}\) to \(b\) exactly \(k\) times. The final \(b\) is \(C_\alpha(k)\). The order on valid hereditary forms agrees with numeric order in a fixed base, so every recursive subscript is smaller than \(\alpha\).
+
+This is the base reached on clearing a single term of ordinal shape \(\omega^\alpha\). After the first change and subtraction the lower exponents in base \(k+1\) all have coefficient \(k\). While the lowest positive term is being cleared, the higher prefix changes base but never supplies a borrow until that term has vanished. Induction on \(\alpha\) therefore clears the copies in exactly the order specified. Initially \(3^{27}-1\) has two copies of every exponent \(0,\ldots,26\). Starting at \(b=3\), apply each \(C_{h_3(t)}\) twice for \(0\le t\le26\) in order. If \(b_*\) is the result, then \(\mathrm{GSW}(4)=b_*-2\).
+
+\clearpage
+\section{A finite-degree lower bound}
+For \(k>d\ge0\) the base at which a single \(k^d\) clears is
+\[
+ F_0(k)=k+1,\qquad
+ F_d(k)=F_{d-1}^{\circ k}\circ\cdots\circ F_0^{\circ k}(k+1)\quad(d>0).
+\]
+This specialises the preceding argument to exponents that remain base-independent. The leading exponent 26 in the base-3 term has digits \(222\) and becomes 42 in base 4. After the step to base 4 the value is at least \(2\cdot4^{42}-1\). In this smaller comparison term reserve one \(4^{42}\). The tail \(4^{42}-1\) falls by at most one per step, since changing base never decreases a numeral. Until it clears, the reserved term follows its own base changes, including the last step that clears the tail. At base \(K=4+4^{42}-1\) it is \(K^{2K^2+2K+2}\ge K^{K-1}\), since 42 has base-4 digits \(222\). Monotonicity of each Goodstein step now gives
+\[
+                            \mathrm{GSW}(4)\ge F_{K-1}(K)-2.
+\]
+
+\sources
+\cao{sec.~21.12}
+\sourceentry{https://arxiv.org/abs/2608.04773}{D. Fern\'andez-Duque and A. Weiermann, \emph{A Walk with Goodstein and Ackermann}, sandwiched normal forms, Definition 4.1, Corollary 8.7 and sec.~9.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/28-gsw4}{Computational companion and finite checks.}
+\end{document}

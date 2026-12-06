@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{20}{Chains of plane algebraic sets of prescribed degree}{Chains of plane algebraic sets of prescribed degree}{Chains of plane algebraic sets}
+\begin{summary}
+For chains of plane algebraic sets whose least presentation degrees are successively \(2,3,4,\ldots\), the maximum length is three. We classify all extremal chains over fields with at least five elements and count them over each finite field.
+\end{summary}
+
+\section{Presentation degree}
+For \(S\subseteq F^2\), let \(d(S)\) be the least \(d\) such that \(S\) is the common zero set over \(F\) of polynomials of total degree at most \(d\). Let \(L(F,2,2)\) be the maximum length of \(A_1\supsetneq\cdots\supsetneq A_m\) with \(d(A_i)=i+1\).
+\begin{theorem}
+The length is one over \(\mathbb F_2\), two over \(\mathbb F_3,\mathbb F_4\), and three over every field with at least five elements. In the last case every triple has the unique form
+\[
+             \ell\cup m,\qquad \ell\cup T,\qquad U\cup V,
+\]
+where \(\ell,m\) are distinct affine lines, \(T\subseteq m\setminus\ell\) has two points, \(U\subseteq\ell\) has four points, and \(V\subseteq T\).
+\end{theorem}
+It suffices to separate each omitted point by one polynomial vanishing on \(S\). A basis of the space of all such bounded-degree polynomials then gives a finite presentation. We need three separation facts for \(d\ge2\).
+\begin{enumerate}
+\item Any set of at most \(2d\) points on an absolutely irreducible conic has degree at most \(d\). Use the conic off the curve. On the curve, pair up the points, take their secants, and use one additional line avoiding the test point for an unpaired point. No secant contains a third point of the conic.
+\item A subset of two lines having at most \(d\) points on each has degree at most \(d\). Use the product of the line equations off the union. For a test point on the union, set aside the intersection if it belongs to the set. Pair the other points across the two lines and join each pair. Cover the unpaired points and the intersection separately by lines avoiding the test point. At most \(d\) factors suffice.
+\item A line \(\ell\) and \(r\) further points on \(m\setminus\ell\) have degree at most \(\max(2,r+1)\). On \(m\setminus\ell\), multiply the equation of \(\ell\) by a separating line through each further point. Off the union use the two-line equation.
+\end{enumerate}
+\section{Necessity}
+Suppose \(|F|\ge4\) and a triple exists. Take a nonconstant defining equation \(f\) for \(A_1\) of degree at most two. For an absolutely irreducible quadratic, some defining cubic or lower-degree equation of \(A_2\) is not divisible by \(f\), since \(A_2\) omits a point of \(A_1\). B\'ezout bounds \(|A_2|\) by six, so fact 1 excludes \(A_3\). Otherwise the equation is linear or splits into lines over the algebraic closure. A non-\(F\)-line contains at most one \(F\)-point, and an \(F\)-linear factor of a quadratic leaves another \(F\)-factor. The case of two non-\(F\)-lines leaves at most two points, whose subsets have degree at most two. Thus \(A_1\) lies on two \(F\)-lines \(\ell,m\).
+
+If \(A_2\) contains neither complete line, its cubic equations give at most three points per line, excluding \(A_3\) by fact 2. Both complete lines would give degree at most two. Write \(A_2=\ell\cup T\). Every defining cubic vanishes identically on \(\ell\) and has its equation as a factor. A defining equation nonzero at a missing point on \(m\) leaves a factor of degree at most two, so \(|T|\le2\). Fact 3 forces equality. For \(A_1\), the same division leaves a linear factor with two zeroes on \(m\), proving \(A_1=\ell\cup m\).
+
+Fact 3 excludes a complete \(\ell\) in \(A_3\). Its quartic equations therefore permit at most four points on \(\ell\). On \(m\) it contains at most the two points of \(T\) and the intersection. Fact 2 forces exactly four points on \(\ell\), and bounds the degree of every subset of \(A_3\) by four. This excludes a fourth term and excludes triples over \(\mathbb F_4\).
+
+\section{Realisation and small fields}
+For \(|F|\ge5\), the displayed sets are strictly nested. The two-line union has degree two. The division argument for \(T\) rules out degree two for the middle set, and four distinct roots on \(\ell\) rule out degree three for the last. Facts 2 and 3 give the matching upper degrees. The unique complete line in the middle set determines \(\ell\); its other two points determine \(m\). The last set recovers \(U,V\) by intersection and difference. Over \(\mathbb F_q\), count ordered choices of \(\ell,m\), allowing parallel lines, then choose \(T,U,V\). This gives
+\[
+  4\binom q4 q(q+1)\left[(q-1)\binom q2+q^2\binom{q-1}2\right].
+\]
+Over \(\mathbb F_2\) every subset has degree at most two by point indicators, and a three-point subset needs degree two. Over \(\mathbb F_3\) the indicator of a point has a nonzero \(x^2y^2\) coefficient in its unique reduced representative. A set of degree two thus omits at least two points. On any subset omitting at least two points, differences of their point indicators separate every omission and cancel the degree-four term. No subset can give a third term. In fields of order three or four, two parallel lines, followed by one of them and two points of the other, have degrees two and three by the same division argument. The companion also checks all 114,000 triples over \(\mathbb F_5\) directly by polynomial evaluation.
+
+\sources
+\cao{sec.~19.5}
+\sourceentry{https://fomarchive.ugent.be/1999-May/003162.html}{H. Friedman, FOM 43, descending chains of algebraic sets.}
+\sourceentry{https://fomarchive.ugent.be/1999-May/003172.html}{H. Friedman, FOM 44, correction specifying the initial degree.}
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/ChainsAlgSets-1pdg322.pdf}{H. Friedman, \emph{Chains of Algebraic Sets} (1999), sec.~2.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/20-l22}{Computational companion and finite checks.}
+\end{document}

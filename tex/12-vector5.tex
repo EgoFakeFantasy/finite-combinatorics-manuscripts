@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{12}{Counting reductions of a five-coordinate vector}{Counting reductions of a five-coordinate vector}{Five-coordinate vector reduction}
+\begin{summary}
+For Friedman's deterministic reduction of \((2,0,0,0,0)\), we give a finite recurrence for the exact step count and identify the least height of a binary tower exceeding that count. A rational enclosure also quantifies the growth of the recurrence's seed.
+\end{summary}
+
+\section{Forced blocks of steps}
+In a nonnegative vector \((a,b,c,d,e)\), find the rightmost positive coordinate among the first four, decrement it and overwrite its successor by the sum \emph{before} the move. The other entries stay fixed. The first four coordinates decrease lexicographically; when they all vanish the process stops. Let \(N\) count its moves from \((2,0,0,0,0)\).
+
+With \(a,b,c\) fixed, exhausting \(d\) takes \(d\) moves and adds \(d(a+b+c)+d(d+1)/2\) to \(e\). Starting with \(d=0,c>0\), let \(s\) be the total and \(p=a+b+c-1\). One move on \(c\) followed by exhaustion of the resulting \(d=s\) takes \(1+s\) moves and leaves total
+\[
+ Q_p(s)=s(s+2p+3)/2-1 .
+\]
+Starting instead with \(c=d=0,b>0\), put \(p=a+b-1\). The move on \(b\) installs \(s\) in position \(c\) and leaves total \(2s-1\). Define
+\[
+ t_0=2s-1,\quad t_{j+1}=Q_{p+s-1-j}(t_j)\quad(0\le j<s),\qquad
+ R_p(s)=t_s,\quad T_p(s)=1+s+\sum_{j<s}t_j .
+\]
+After this block the state is \((a,b-1,0,0,R_p(s)-p)\); its cost is exactly \(T_p(s)\).
+
+\section{The exact count}
+The first move gives \((1,2,0,0,0)\). For \(s=3,p=2\), the successive totals are \(5,39,935,440384\). After \(1+983=984\) moves the vector is \((1,1,0,0,440382)\). Put \(u=440384\), \(X=R_1(u)\). Explicitly
+\[
+ x_0=2u-1,\qquad x_{j+1}=x_j(x_j+2(u-j)+3)/2-1,\qquad X=x_u .
+\]
+Exhausting the second coordinate now leaves \((1,0,0,0,X-1)\). The final first-coordinate move gives \((0,X,0,0,X-1)\). Thus with \(r_0=2X-1\) and \(r_{j+1}=R_{X-1-j}(r_j)\),
+\[
+ \boxed{\displaystyle N=985+T_1(u)+\sum_{j=0}^{X-1}T_{X-1-j}(r_j).}
+\]
+This expression counts the original moves, including the final move.
+
+\section{Locating the tower height}
+Write \(E(y)=2^y\), \(H(1)=2,\ H(h+1)=E(H(h))\). In a block with \(s\ge3,\ 0\le p<s\), the parameter \(P\) of each \(Q_P(t)\) satisfies \(0\le P<t\). Hence \(t^2/2\le Q_P(t)<2t^2\). Squaring successive lower and upper normalizations gives
+\[
+ 2(s-\tfrac12)^{2^j}\le t_j\le(4s-2)^{2^j}/2.
+\]
+In particular \(E^2(s)<R_p(s)<E^2(2s)\) and \(T_p(s)>E^2(s-1)\), with powers of \(E\) denoting composition. For the upper estimate use \(\log_2(4s-2)<2^s\). At \(s=u\), \(u-\tfrac12>2^{16}\) and \(4u-2<2^{32}\); thus \(E^2(u+4)<X<E^2(u+5)\). Since \(H(4)=65536\) and \(u+5<H(5)-1\), these estimates give \(H(6)+2<r_0<H(7)/4\). In fact \(X<\sqrt{H(7)}\).
+
+Induction gives \(H(2j+6)+2<r_j<H(2j+7)/4\): the lower bound follows by applying \(E^2\); on the upper side \(2r_j<H(2j+7)-1\), so \(R_p(r_j)<\sqrt{H(2j+9)}<H(2j+9)/4\). The \emph{cost} of the last block alone exceeds \(E^2(r_{X-1}-1)>H(2X+6)\). Every move increases the total by at least one except possibly the last: a move before \(d\) overwrites a zero entry; a move on \(d\) increases the total by \(a+b+c+d-1\). Consequently \(N\le r_X-1\). We obtain
+\[
+ H(2X+6)<N<H(2X+7).
+\]
+The least sufficient tower height is exactly \(2X+7\). This exceeds the scale of the explicit lower bound in Friedman's Theorem 3.2.
+
+\section{A certified seed estimate}
+For \(C_j=2^{-j}\log_2(x_j/2)\), successive differences equal
+\[
+ 2^{-j-1}\log_2\!\left(1+\frac{2(u-j)+3}{x_j}-\frac{2}{x_j^2}\right).
+\]
+They are positive, and \(x_{j+1}\ge2x_j\). From \(x_2=300896133696268015382400\), summing the geometric bound with \(\log_2(1+z)<2z\) yields \(0<C_u-C_2<(2u+3)/x_2\). Set \(y=x_2/2^{77}\); then \(C_2=(76+\ln y/\ln2)/4\). For \(m=y,2\) use 32 terms of \(2\sum_{i\ge0}z^{2i+1}/(2i+1)\), \(z=(m-1)/(m+1)\). The omitted tail is at most \(2z^{65}/(65(1-z^2))\). Rounding each retained term down on the \(2^{-100}\) grid and bounding the two tails by exact fractions gives
+\[
+ 19.24840293789572<C_u<19.24840293789573 .
+\]
+The companion checks the interval by integer arithmetic; the huge iterate \(X\) need not be materialized.
+
+\sources
+\cao{sec.~19.1}
+\sourceentry{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/EnormousInt112201-167h1l6.pdf}{H. M. Friedman, \emph{Lecture Notes on Enormous Integers} (2001), sec.~3, Theorems 3.2--3.3.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/12-vector5}{Computational companion and finite checks.}
+\end{document}

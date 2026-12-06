@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{26}{A constructive lower bound for \(\mathrm{WPS}(9,2)\)}{A constructive lower bound for the weak-gap word principle}{The weak-gap word principle}
+\begin{summary}
+A construction on the letters 1 and 2 gives a lower bound for the weak-gap word principle. An explicit encoding preserves the bound when each labelled position also contributes to the weight.
+\end{summary}
+
+\section{Layers of words}
+An embedding matches letters in strictly increasing positions, with the target letter at least the corresponding source letter. A letter in an intervening gap must be at least the smaller of the two neighbouring source letters. At index \(i\), beginning at zero, impose the strict bound \(1+\sum w_j<9+i\); all words are nonempty.
+
+Use successive blocks with exactly \(k=3,2,1,0\) copies of 2. An earlier block cannot embed into a later one, since each 2 requires a distinct target 2. Within a fixed block these letters must match in their given order. Thus all \(k+1\) runs of ones between them would have to grow coordinatewise. It suffices to prevent this comparison.
+
+\section{A controlled vector construction}
+For \(d\)-tuples of nonnegative integers with sum at most \(s+j\) at offset \(j\), put \(L_1(s)=s+1\). In dimension one use the list \(s,\ldots,0\). In dimension \(d+1\), decrease the first coordinate from \(s\) to zero and use a \(d\)-dimensional tail at each fixed value. If its initial sum allowance is \(r_h\), the next block inherits its elapsed length and the unit released by the first coordinate. Hence
+\[
+ r_0=0,\qquad r_{h+1}=r_h+L_d(r_h)+1,\qquad
+ L_{d+1}(s)=\sum_{h=0}^s L_d(r_h).
+\]
+Earlier blocks fail the first-coordinate comparison. Within each block the induction hypothesis applies. This constructs the asserted length with its pointwise allowance.
+
+At the start \(i\) of a \(k\)-block use \(s=7+i-2k\). The fixed 2s and these run sums meet the strict weight bound even at equality in the sum allowance. The first length is \(L_4(1)=65532\), from \(L_3(0)=1\), \(L_3(2)=65531\). Put
+\[
+ i_0=65532,\qquad i_1=i_0+L_3(65535),\qquad
+ i_2=i_1+L_2(i_1+5).
+\]
+These are the successive starting indices of the blocks with two, one and zero copies of 2. In the last block use the one-run words of lengths \(i_2+7,\ldots,1\), stopping before the empty word. The construction therefore gives
+\[
+                         \mathrm{WPS}(9,2)\ge 2i_2+7 .
+\]
+
+\clearpage
+\section{Counting labelled positions as nodes}
+In the additive nested-node convention of Gordeev and Weiermann, a letter \(a\in S^1\) has weight \(a\), and a node labelled by it contributes \(a+1\). Allow even one extra outer node, giving weight \(1+\sum_j(w_j+1)\). The bound above still holds with this charge. Here is an explicit transfer.
+
+First use the eighteen words
+\[
+ (6),\ (5,1),\ (1,5),\ (5),\quad
+ 1^a\,4\,1^b\quad
+ \begin{cases}
+ a=3,&b=0,\\
+ a=2,&b=1,0,\\
+ a=1,&b=3,2,1,0,\\
+ a=0,&b=6,5,\ldots,0 .
+ \end{cases}
+\]
+The displayed order is bad even for ordinary coordinatewise subsequence embedding. After the words containing 5 or 6, the unique 4 separates the two runs. For a one-4 word the weight is \(6+2(a+b)\); on entry to the four rows its maximum is respectively \(12,12,14,18\), at indices \(4,5,7,11\). All meet the strict bound \(9+i\).
+
+For the \(i\)-th word \(w\) of the two-letter construction, now give \(w\,3\,1\) followed by \(w\,3\). The unique 3 must match its counterpart, so any cross-pair comparison would already compare the earlier original word with the later original word. The layer and run argument excluded even an ordinary subsequence comparison there. Within a pair the longer word comes first. No prefix word embeds in these words since its largest letter is at least four. Finally \(|w|\le\sum w_j\le7+i\), so the heavier of the pair costs at most \(1+2(7+i)+6=21+2i<9+(18+2i)\) at its start. Thus the entire original length is attained also under the labelled-node accounting.
+
+\sources
+\cao{sec.~21.11}
+\sourceentry{https://backoffice.biblio.ugent.be/download/1246855/1246909}{L. Gordeev and A. Weiermann, appendix, Definition 1 (gap embedding).}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/26-wps92}{Computational companion and finite checks.}
+\end{document}

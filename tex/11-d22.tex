@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{11}{A five-vertex bound for the graph Paris--Harrington number}{A five-vertex bound for the graph Paris--Harrington number}{A five-vertex bound}
+\begin{summary}
+On the interval starting at 4, a monochromatic set at least as large as its least label is forced by endpoint 257. A weighted block coloring avoids such a set through 59. The upper bound comes from conditioning on five vertices and bounding the remaining adjacency classes, including one triangle-free case.
+\end{summary}
+
+\section{Endpoints and a coloring on 56 vertices}
+Write \(R(4)\) for the least \(n\) forcing, in every red--blue coloring of pairs from \([4,n]\), a monochromatic \(H\) with \(|H|\ge\min H\). The convention for \(D_{22}(1,2)\) starts at 2 and asks for \(|H|>\min H+1\). Translation by two identifies the endpoints.
+\begin{theorem}
+\(60\le R(4)\le257\), and consequently \(58\le D_{22}(1,2)\le255\).
+\end{theorem}
+Partition \([4,59]\) into consecutive blocks of sizes
+\[
+ 1,2,1,2,4,12,4,10,1,5,1,4,1,5,1,1,1.
+\]
+The accompanying certificate specifies one internal color per block and a symmetric matrix of colors between blocks. For color \(c\), list every nonempty clique \(S\) of blocks in that color, including singletons. A monochromatic set meeting precisely those blocks has size at most the sum over \(S\) of the block size for internal color \(c\), and of 1 otherwise. In all 453 cases this sum is smaller than the first label of the earliest block in \(S\). Enumeration over the two colors and all \(2^{17}-1\) masks proves that this coloring is bad.
+
+\section{A recursion for mixed adjacency classes}
+Suppose \([4,n]\) is bad and \(n\ge8\). Expose the graph on \(P=[4,8]\). For nonempty \(A\subseteq P\) put
+\[
+ k_c(A)=\min_{\substack{\emptyset\ne Q\subseteq A\\ Q\text{ a }c\text{-clique}}}
+           (\min Q-1-|Q|),\qquad k_c(\emptyset)=\infty .
+\]
+A \(c\)-clique in the common \(c\)-neighborhood of \(A\) beyond 8 has size at most \(k_c(A)\), by adjoining \(Q\). Call a tail signature mixed if its five colors are not constant. For disjoint \(A,B\) with \(4\in A\cup B\), bound the number of mixed signatures realized by vertices red to \(A\) and blue to \(B\), counting vertices with multiplicity. A zero capacity gives bound zero. At a fully specified constant signature return zero. Whenever both sets are nonempty an available bound is
+\(r(k_{\rm red}(A)+1,k_{\rm blue}(B)+1)-1\), using ordinary Ramsey numbers. If any prefix point is unassigned, each possible choice of that point splits the class in two. Take the smallest of the available Ramsey bound and all such sums of child bounds. Induction on the number of unassigned points justifies the recursion. Adding the two root bounds for the two colors at 4 gives an upper bound \(M\) on all mixed vertices. Here one Ramsey argument is at most 3 and the other at most 7. We use \(r(3,j)=6,9,14,18,23\) for \(j=3,\ldots,7\), along with \(r(2,j)=j\).
+
+If both constant-signature capacities are at most 1, zero-capacity classes are empty. Each class of capacity 1 is internally monochromatic in the opposite color. Start with virtual endpoint \(b=8+M\); treat the nonempty constant classes in order of their first label. All labels before that first label have already been counted, so the first label is at most \(b+1\), even when classes interleave. Its class size is at most \(b\). Thus \(n\le(8+M)2^h\) with \(h\) the number of capacity-one classes.
+
+\section{The exceptional capacity and the enumeration}
+Suppose the blue constant capacity is 2. Every edge from 4 to \(5,\dots,8\) is red. Let \(A,B\) be the red and blue neighborhoods of 4. There is no red triangle in \(A\) and no blue triangle in \(B\). No blue triangle in the prefix can start at 5, by the capacity. Hence 5 has a red neighbor among \(6,7,8\), since otherwise those three edges from 5 are blue and the three endpoints form a red triangle. The red neighbors of 5 within \(A\) form a blue clique with minimum at most 8 and thus size at most 7. Its blue neighbors within \(A\) avoid a red triangle and a blue four-clique, giving at most 8 more. Thus \(|A|\le16\). Move the \(i\)-th vertex of \(B\) to label \(20+i\). This only increases labels and preserves badness.
+
+For clarity, the triangle-free estimate used here is the argument of Mills. On \([k,m]\) with no red triangle and no large monochromatic set, the blue neighbors of \(k\) number at most \(r(3,k-1)-1\). Its red neighbors \(X\) form a blue clique. If \(\min X\le2k-1\), then \(|X|\le2k-2\); the empty class also suffices. Otherwise the \(k-1\) points following \(k\) are blue neighbors and contain a red edge \(xy\). Each point of \(X\) is blue to at least one of \(x,y\), and at most \(x-2\) points of \(X\) are blue to \(x\), with the analogous bound at \(y\). Hence \(|X|\le4k-7\), and \(m\le r(3,k-1)+5k-8\). Swapping colors on \(B\), using \(k=21\) and the external bound \(r(3,20)\le145\), yields \(n\le242\).
+
+Fixing the color of edge \(45\) leaves 512 labeled prefixes. Testing all their cliques and applying the stated recursion gives
+\[
+\begin{array}{c|rrrrr}
+\text{capacities (sorted)}&\text{already good}&(0,0)&(0,1)&(0,2)&(1,1)\\\hline
+\text{prefixes}&55&48&311&22&76\\
+\text{maximum bad endpoint bound}&-&43&146&242&256
+\end{array}
+\]
+The least forcing endpoint is at most 257. This improves Mills's published bound of 279. The endpoints in the theorem are bounds, and historical priority is unconfirmed.
+
+\sources
+\cao{sec.~19.13}
+\sourceentry{https://www.renyi.hu/~p_erdos/1981-30.pdf}{P. Erd\H{o}s and G. Mills, \emph{Some Bounds for the Ramsey--Paris--Harrington Numbers} (1981).}
+\sourceentry{https://doi.org/10.1016/0097-3165(85)90018-4}{G. Mills, \emph{Ramsey--Paris--Harrington numbers for graphs} (1985).}
+\sourceentry{https://www.cs.rit.edu/~spr/ElJC/sur.pdf}{S. Radziszowski, \emph{Small Ramsey Numbers}, tables for two colors.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/11-d22}{Computational companion and finite checks.}
+\end{document}

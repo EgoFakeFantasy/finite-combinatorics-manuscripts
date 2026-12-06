@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{18}{Three monochromatic maximal proper divisors}{Three monochromatic maximal proper divisors}{Maximal proper divisors}
+\begin{summary}
+Every three-coloring of the integers through 3127 makes three distinct maximal proper divisors of some integer monochromatic. A coloring through 3126 uses an algebraic rule in the lowest and highest multiplicity layers and a 325-digit certificate for the three middle layers.
+\end{summary}
+
+\section{A multiplicative triangle}
+The parent integer is unrestricted, and only the three selected divisors must lie in \([1,R]\). A maximal proper divisor has prime complementary quotient. Thus the forbidden triples are precisely
+\[
+ \{hpq,hpr,hqr\},\qquad h\ge1,\quad p<q<r\text{ prime},\quad hqr\le R.
+\]
+Use the first seventeen primes as vertices; every product of two of them is at most \(53\cdot59=3127\). Color the corresponding edges by their products. At each vertex at least six edges have one color. Among their other endpoints there is either an edge of that color or a two-colored \(K_6\), which has a monochromatic triangle (look at three like-colored neighbors of one vertex). Hence 3127 suffices.
+
+\section{Constructing the coloring below the endpoint}
+Put \(R=3126\). The three entries of an edge share multiplicity \(d=\Omega(h)+2\), counting prime factors with repetition. If \(2^{d-2}p_jp_{j+1}>R\), replace every factor above \(p_j\) by \(p_j\) and multiply the results. The three selected primes still have distinct labels: any collapsed pair would have product at least \(p_jp_{j+1}\), while \(h\ge2^{d-2}\). The triple therefore maps to another triple within the bound. For colors depending only on the parity vector of compressed exponents, the three vertex signatures are \(z+e_p+e_q,z+e_p+e_r,z+e_q+e_r\) over \(\mathbb F_2\), hence distinct.
+
+For \(d=2\) use the cutoff 53. Identify the sixteen prime labels with the elements of \(\mathbb F_{16}=\mathbb F_2[x]/(x^4+x+1)\) in binary order. Color a pair product by the multiplicative coset of the sum of its two labels modulo the order-five subgroup \(H\). The polynomial is irreducible (no root and not divisible by \(x^2+x+1\)); the residue of \(x\) has order 15 since neither its third nor fifth power is one. Each coset is sum-free for distinct elements. Otherwise \(t,1+t\in H\) for \(t\ne1\), so \(1+t+t^2+t^3+t^4=0\) and \((1+t)^5=1\), giving \(t+t^4=1\) and then \(t^2+t^3=0\), impossible. The three edge sums in a triangle add to zero. Values on isolated vertices are arbitrary.
+
+For \(d\ge6\) give the prime classes \(\{2,3\},\{5,7\},\{p:p\ge11\}\) weights \(0,1,2\). Color by the sum of weights with multiplicity modulo 3. Monochromaticity would imply equal weights on three distinct primes, forcing \(qr\ge13\cdot17\) and \(hqr\ge16\cdot221>R\). In contrast, for \(2\le d\le5\), any affine additive weight rule fails: \(h=2^{d-2}\) permits every triangle among the first seven primes, three of which must have like weights.
+
+\clearpage
+\section{The three finite quotients}
+For \(d=3,4,5\), use cutoffs \(41,29,19\), respectively. Enumerate all nondecreasing lists of \(d-2\) compressed primes, with product \(h\), and all triples \(p<q<r\) of compressed primes with \(hqr\le R\). Order the active parity vectors by the integer represented with prime 2 in the least significant bit. The supplied strings assign one ternary digit to each active vector in that order.
+\[
+ \begin{array}{c|rrr}d&\text{compressed edges}&\text{active vectors}&\text{distinct signature triples}\\\hline
+ 3&1179&177&1179\\4&809&98&686\\5&363&50&262
+ \end{array}
+\]
+The verifier tests every quotient triple. As a separate coverage check, visit each possible maximum \(n\le3126\), choose distinct prime factors \(q<r\) of \(n\) and take every prime \(p<q\), with \(h=n/(qr)\). These are exactly the original edges; all 7134 pass. The coloring through 3126 and the triangle argument establish \(\mathrm{MF2}(3,3)=3127\) under the stated lecture-note definition. We do not identify this value with a potentially different formulation in Friedman's FOM correspondence.
+
+\sources
+\cao{sec.~20.38, Definition 20.109}
+\sourceentry{https://fomarchive.ugent.be/2018-January/020756.html}{H. Friedman, FOM 781, \emph{One Dimensional Incompleteness/2} (bibliographic context).}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/18-mf233}{Computational companion and finite checks.}
+\end{document}

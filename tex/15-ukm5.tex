@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{15}{An unordered regressive Ramsey endpoint and its extremal projections}{An unordered regressive Ramsey endpoint and its extremal projections}{Unordered regressive pairs}
+\begin{summary}
+The closed endpoint forcing five unordered min-homogeneous vertices is 14. All 42 possible colorings of the forced four-vertex block extend to extremal examples. Explicit extensions yield at least \(3\,386\,880\) labeled extremal colorings.
+\end{summary}
+
+\section{What a good ordering requires}
+On \([0,n]\) color each pair \(x<y\) by an integer in \([0,x]\). A set is good if \emph{some} ordering makes every vertex monochromatic toward its successors. Goodness passes to subsets. A good triple has two incident edges of the same color. A good four-set therefore exists precisely when some monochromatic neighborhood contains a triple whose three edges do not have three distinct colors. Equivalently, absence of good four-sets means every monochromatic neighborhood is properly edge-colored. Since all edges at 0 have color zero, a good five-set exists precisely when the positive vertices contain a good four-set.
+
+If \(S\) avoids good triples, its minimum \(s\) has \(|S|-1\) distinct edge colors to the rest, so \(|S|\le s+2\). In row 1 let \(A\) be the color class containing 2 and \(B\) the other. Both avoid good triples. Thus \(|A|\le4\), and if \(B\ne\emptyset\) then \(\min B\le |A|+2\) and \(|B|\le |A|+4\). Hence \(n\le13\) in a bad coloring. Equality forces \(A=[2,5]\), \(B=[6,13]\), and both induced graphs properly colored.
+
+\section{A coloring through 13}
+Normalize row 1 to use 0 on \(A\) and 1 on \(B\). Within \(A\) and \(B\) color \(uv\) by \(((u-s)\mathbin{\mathrm{xor}}(v-s))-1\), where \(s=2,6\), respectively. Distinct neighbors give distinct colors in the permitted range. Between blocks, in natural row and column order, use
+\[
+\begin{pmatrix}
+2&1&1&2&2&2&1&1\\
+1&3&2&0&3&3&2&3\\
+4&3&0&1&4&4&4&2\\
+5&4&3&3&1&2&4&0
+\end{pmatrix}.
+\]
+To check the witness, for each center \(v\) group its neighbors by \(c(v,x)\). Within each group inspect the colors from each member to all other group members and require no repetition. Groups wholly in one block already pass; of the remaining groups of size at least three, 14 have size three and two have size five. The latter are \(\{4,7,8,12,13\}\) and \(\{5,6,9,10,11\}\) at center 2. The one \(A\)-vertex uses colors \(3,0,4,2\) and \(5,3,1,2\) respectively; each is distinct at its endpoint from the three internal \(B\)-colors. The companion also checks all \(24\binom{13}{4}\) orderings directly. This gives the matching lower bound: the least closed endpoint is 14, corresponding to 15 vertices including zero.
+
+\clearpage
+\section{Projections and multiplicity}
+Write the edges \(23,24,25,34,35,45\) as \((a,b,c,d,e,f)\). The first three permute \(0,1,2\); \(d\in\{c,3\}\), \(e\in\{b,3\}\), \(f\in\{a,3,4\}\). Properness forbids two of \(d,e,f\) taking 3. For a fixed permutation there are \(3+2+2=7\) completions. Each of the resulting 42 projections has an extension in the supplied certificate, with the same \(B\)-formula. The checker reconstructs the graph from the six internal colors and the 32 cross entries, tests the admissible palette and exhausts the four-point orderings. Thus the projection classification is exact.
+
+In each certified extension the eight cross columns are distinct. Permuting \(B\) preserves all bounds, since its internal colors are at most 6. The \(8!\) resulting cross matrices are distinct for each projection. Swapping 0 and 1 on positive edges, retaining the forced zero edges, doubles the family by changing the root row. The count \(2\cdot42\cdot8!\) is a lower bound on the number of labeled extremizers; it does not count every possible extension.
+
+\sources
+\cao{sec.~19.15}
+\sourceentry{https://cage.ugent.be/~weierman/pelupessyweiermann.pdf}{F. Pelupessy and A. Weiermann, \emph{Classifying the Phase Transition Threshold for Unordered Regressive Ramsey Numbers} (2008).}
+\sourceentry{https://backoffice.biblio.ugent.be/download/3170739/4336208}{F. Pelupessy, \emph{Connecting the Provable with the Unprovable}, Definitions 74--77.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/15-ukm5}{Computational companion and finite checks.}
+\end{document}

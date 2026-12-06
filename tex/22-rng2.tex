@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{22}{Bounds for the intersection containment number \(\mathrm{RNG}(2)\)}{Bounds for the intersection containment number}{Intersection containment}
+\begin{summary}
+A two-element mask construction on 263 positive vertices and a reduction to a regressive triple colouring give \(264\le\mathrm{RNG}(2)\le R^3_{\rm reg}(6)-1\).
+\end{summary}
+
+\section{A finite obstruction}
+The outputs assigned to pairs are pairs of elements of \(\{0,\ldots,n\}\); witnesses use positive vertices \(1,\ldots,n\). For \(i<j\) let \(S_{ij}\) be the set of output elements at most \(i\). Then \(i<j<k\) is bad precisely when \((S_{jk}\cap[0,i])\setminus S_{ij}\ne\varnothing\). Any mask of at most two elements in \([0,i]\) is realisable: repeat a singleton and represent the empty mask by \((n,n)\), since \(i<n\).
+
+Write \(A=[4,7]\), \(B=[8,263]\). The following rules specify all edges:
+\begin{itemize}
+\item \(S_{12}=\{0\},\ S_{13}=\varnothing,\ S_{23}=\{0,1\}\).
+\item For \(j\in A\) the rows \(1,2,3\) are \(\varnothing,\{1\},\{0,2\}\). For \(j\in B\) rows 1 and 2 are \(\varnothing,\{1\}\), and rows 3 to 7 give \(\{1,2\}\).
+\item Inside \(A\), interpret \(i-4\) as a bit mask for \(P_i\subseteq\{1,3\}\); inside \(B\), use \(i-8\) for \(P_i\subseteq\{1,\ldots,8\}\). In both cases put \(S_{ij}=\{0,\min(P_j\setminus P_i)\}\). The difference is nonempty by numeric order of the masks.
+\end{itemize}
+Inside either block the two nonzero labels in consecutive masks belong and do not belong to the middle vertex's set, respectively. Both are visible at the first vertex. For two vertices in \(A\) followed by one in \(B\), use witness 2. For a vertex before \(B\) followed by two in \(B\), use 0. For first vertex \(1,2,3\) followed by two in \(A\), use respectively 0, 0, or the last edge's nonzero label. If the middle vertex is in \(A\) and the last in \(B\), use respectively 1, 2, 1. For first edges \(12,13,23\) and last vertex in either block, a witness is respectively 1, an element of the last mask at most 1, or 2. Triple \(123\) uses 1. Thus every triple is bad. Restriction and re-encoding empty masks gives the same conclusion for shorter endpoints.
+
+\section{A regressive upper bound}
+On every bad triple colour by its least witness \(w(i,j,k)\le i\). Suppose five points \(x_1<\cdots<x_5\) have colour depending only on their least point; call the values at their first three points \(a_i\). For \(i<j\le3\), the triples \((x_i,x_j,x_{j+1})\) and \((x_j,x_{j+1},x_{j+2})\) show respectively that \(a_i\) belongs to \(S_{x_jx_{j+1}}\) and \(a_j\) does not. Hence three distinct values occur. But all three belong to \(S_{x_4x_5}\), an impossibility.
+
+Let \(N=R^3_{\rm reg}(6)\), using positive labels and colours strictly below the minimum. Relabel vertices \(1,\ldots,N-1\) by \(2,\ldots,N\), retaining the witness colours; give every triple through the new label 1 colour zero. This colouring is strictly regressive. A six-point min-homogeneous set leaves at least five original points, the contradiction just proved.
+
+\sources
+\cao{sec.~20.33}
+\sourceentry{https://fomarchive.ugent.be/2007-November/012236.html}{H. Friedman, FOM 311 (2007), Theorem 3.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/22-rng2}{Computational companion and finite checks.}
+\end{document}

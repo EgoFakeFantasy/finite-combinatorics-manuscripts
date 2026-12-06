@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{17}{The first increasing-sequence density and all its extremizers}{The first increasing-sequence density and all its extremizers}{Increasing-sequence density}
+\begin{summary}
+For positive starting label \(a\), we determine the least endpoint forcing a nondecreasing subsequence of length at least the larger of three and its initial label. For \(a=5\) the endpoint is 341 and exactly eight pointwise distinct functions avoid it through 340.
+\end{summary}
+
+\section{Residual capacity}
+Let \(G(i)\in[0,i-1]\) and \(K(i)=\max(i,3)\). Let \(T(a)\) be the least \(b\) on which a good subsequence is forced on \([a,b]\). After reading through label \(t-1\), let \(R(w)\) be the least \(K(s)-1-L\) over nonempty nondecreasing subsequences of length \(L\), first label \(s\) and last value at most \(w\), taking infinity for the empty minimum. A proposed \(v<t\) is legal precisely when \(R(v)>0\). For \(w\ge v\) replace \(R(w)\) by \(\min(R(w),R(v)-1,K(t)-2)\); lower positions stay fixed. These are exactly the old subsequences, their extensions and the new singleton.
+
+After the first value \(v_0\), the initial infinite segment has length \(m=v_0\), and the remaining function is constant \(c=K(a)-2\). In general \(c\) denotes the eventual value. Set \(S=\sum_{w\ge m}(R(w)-c)\) and \(X=t+S\). Three types of legal moves exhaust all choices.
+\begin{itemize}
+\item For \(c<R(v)<\infty\), at least one unit of excess disappears, so \(X'\le X\), with equality exactly at the rightmost position of that excess plateau.
+\item An infinite entry \(v=m-k\) opens \(k\) positions with capacity \(t-2\), for \(t\ge3\). The change is bounded by \(k\) iterations of the virtual move \(A:(m,c,X)\mapsto(m-1,c,2X-c-1)\). Indeed the difference between the virtual and actual results is
+\((2^k-1-k)(t-c-1)+(2^k-1)S+k-1\). Equality requires \(k=1,S=0\). The exceptional \(t=2\) has \(m=0\).
+\item At \(R(v)=c>0\), the tail drops to \(c-1\) and \(S'=S+v-m\). Thus \(B:(m,c,X)\mapsto(m,c-1,2X-m)\) dominates the actual move, with equality precisely at \(S=0,v=t-1\).
+\end{itemize}
+The maps strictly increase in \(X\). Starting with the maximal first value \(a-1\) dominates every smaller one: opening down to that smaller \(m\) virtually gives a strict head start. For \(a\ge2\) unused \(A,B\) moves strictly increase the attainable final \(X\); the case \(a=1\) has only \(B\).
+
+\section{The scheduling problem and its equality cases}
+For two adjacent moves the terminal \(X\) from \(AB\) minus that from \(BA\) equals \(m-c-1\). If \(m-c\ge2\), an optimal schedule cannot start with \(B\) while an \(A\) remains: interchange the last \(B\) before the first \(A\), obtaining a strict gain. Symmetrically it cannot start with \(A\) when \(m-c\le0\) and a \(B\) remains. For \(a\ge3\) one starts at \(m=c+1,\ X=a+1\). Each pair must be either \(AB\) or \(BA\), restores the difference 1, and has identical effect. After \(a-2\) pairs only a final \(A\) remains. For \(y=X-c\) each pair sends \(y\) to \(4y-1\) starting from 3. The final move gives the following values:
+\[
+ T(1)=4,\qquad T(2)=9,\qquad T(a)=(4^a-1)/3\quad(a\ge3).
+\]
+The small cases have schedules \(B\) and \(BA\), respectively.
+
+To attain the bound every virtual comparison must be tight. Call a state flat when \(S=0\). At a flat state \(A\) must emit \(m-1\), then repeat that value until flat again, for \(t-1-c\) copies in all. For \(B\) it must emit \(t-1\), then \(t-2,\ldots,m\) in that order: each remaining excess is one, and only its highest remaining position eliminates a single unit. Both runs satisfy the exact residual update. Thus each optimal word in \(A,B\) yields a bad function through \(T(a)-1\); two schedules first differing at a flat state emit different values. All extremizers are obtained, giving one each for \(a=1,2\) and \(2^{a-2}\) for \(a\ge3\). For \(a=5\) the eight lists each have 336 entries.
+
+\section{Conventions and finite checks}
+These values use strict regression, nonnegative values and weakly increasing subsequences. Translating a source convention \(G(x)\le x\) by \(i=x+1\) changes the density threshold as well as the endpoint. For example, \(|Y|>\min Y\) becomes \(|Y|\ge\min i\), which agrees with the present threshold for \(i\ge3\). A strictly increasing subsequence would be defeated by a constant function. The companion enumerates all actual maximizing functions for \(a=1,\ldots,5\) with a residual upper-bound prune, and checks the constructed lists through \(a=7\) by a backward longest-subsequence calculation.
+
+\sources
+\cao{sec.~19.12}
+\sourceentry{https://doi.org/10.1007/978-3-540-69407-6_20}{M. De Smet and A. Weiermann, \emph{Phase Transitions for Weakly Increasing Sequences} (2008).}
+\sourceentry{https://backoffice.biblio.ugent.be/download/1230584/4335572}{M. De Smet, \emph{Unprovability and Phase Transitions in Ramsey Theory}, sec.~3.}
+\sourceentry{https://doi.org/10.1093/logcom/exq004}{M. De Smet and A. Weiermann, \emph{Sharp Thresholds for a Phase Transition Related to Weakly Increasing Sequences}.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/17-isp15}{Computational companion and finite checks.}
+\end{document}

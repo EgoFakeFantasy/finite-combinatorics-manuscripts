@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{27}{A tower lower bound for prefix-closed density}{A tower lower bound for prefix-closed density}{Prefix-closed density}
+\begin{summary}
+A \(13\)-uniform Ramsey colouring and a ten-point triple colouring give \(S_2(1,16)>25+E^{\circ9}(2^{70})\), where \(E(x)=2^x\). The full power set is covered by two prefix-closed classes which may overlap.
+\end{summary}
+
+\section{The tail colouring}
+A prefix of a finite increasing set is an initial segment in its increasing enumeration. The two classes cover the entire power set and are closed under taking prefixes. Homogeneity means every subset belongs to one common class. A zero-dense set \(Y\) satisfies \(|Y|\ge\max(2,\min Y)\). To obstruct one-density it suffices to give such a cover with no homogeneous zero-dense set.
+
+Let \(N=E^{\circ9}(2^{70})\). There is a two-colouring of the 13-subsets of \(N\) vertices with no monochromatic 26-set. For precision the table lists the forbidden orders after each exponential increase in vertex count. A pair \((u,v)\) excludes a set of size \(u\) in the first colour and size \(v\) in the second; colours can be exchanged between steps.
+\tbl{\begin{tabular}{ccl}
+\toprule Uniformity & Forbidden orders & Result applied\\ \midrule
+4 &(7,9)& Lysenst{\o}en, Corollary 7.2, on \(2^{70}\) points\\
+5 &(9,11)& Lysenst{\o}en, Theorem A\\
+6 &(11,12)& Theorem B(ii), with \(a\) the order 11\\
+7 &(13,13)& Theorem C, with \(a\) the order 12\\
+8 &(15,15)& Conlon--Fox--Sudakov, Theorem 4(2)\\
+9 &(17,17)& Lysenst{\o}en, Theorem B(i)\\
+10 &(19,19)& Conlon--Fox--Sudakov, Theorem 4(2)\\
+11 &(21,21)& Lysenst{\o}en, Theorem B(i)\\
+12 &(23,23)& Conlon--Fox--Sudakov, Theorem 4(2)\\
+13 &(26,26)& Conlon--Fox--Sudakov, Theorem 4(1)\\ \bottomrule
+\end{tabular}}
+
+\clearpage
+\section{Attaching the first ten points}
+Put the resulting colouring \(c\) on \(T=[26,25+N]\). Colour triples of \(G=[16,25]\) by the following bits in lexicographic order (concatenate the lines):
+\begin{center}\small\ttfamily
+0101100101011011001101010000110110010010\\
+1111100010101001001101011110110100000101\\
+1001010010100010001101010011111111000100
+\end{center}
+Every four-set has triples of both colours; the companion tests all \(\binom{10}4=210\) cases from these bits.
+
+Give a subset with at least three points of \(G\) the exclusive colour of its first three such points. With fewer than three points of \(G\) and at least 13 of \(T\), use the exclusive colour of its first 13 tail points, complemented if a head point is present. Put every remaining subset in both classes. An extension of a prefix once assigned an exclusive colour retains it: after the tail begins it can acquire no more head points. Thus both classes are prefix-closed.
+
+A homogeneous zero-dense set wholly in \(T\) would contain at least 26 points and contradict \(c\). One meeting \(G\) has at most three head points by the four-set test, but at least 16 points altogether. Choose 13 tail points. Alone and with one head point adjoined they receive opposite exclusive colours, again impossible. The same cover restricts to shorter initial intervals. This proves the claimed strict bound for the endpoint.
+
+\sources
+\cao{sec.~21.10}
+\sourceentry{https://sgslogic.net/t20/talks/feferfest/paper3.pdf}{S. G. Simpson, Definition 4, prefix-closed density.}
+\sourceentry{https://arxiv.org/html/2612.00040v1}{C. Lysenst{\o}en, stepping-up theorems A--C and Corollary 7.2.}
+\sourceentry{https://people.math.ethz.ch/~sudakovb/stepping-up-lemma.pdf}{D. Conlon, J. Fox and B. Sudakov, \emph{An improved bound for the stepping-up lemma}, Theorem 4.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/27-s2-1-16}{Computational companion and finite checks.}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{24}{Two size conventions for bad sequences of binary combs}{Two size conventions for bad sequences of binary combs}{Bad sequences of binary combs}
+\begin{summary}
+A construction with ordered binary combs gives length at least \(2^{65537}-5\) at initial internal-node allowance three. Counting every node instead gives a separate length of 71,126 at initial allowance nine.
+\end{summary}
+
+\section{Encoding the remaining trees}
+Let \(0\) be a leaf and \(\varphi(s,t)\) an ordered binary branch. At index \(i=0,1,\ldots\) allow size at most \(n+i\). A sequence is bad if no earlier tree embeds homeomorphically in a later one, preserving left and right at a matched branch. Put \(a=\varphi(0,0)\), and start with \(\varphi(a,a)\). A tree avoiding this first term has at most one nonleaf child at each internal vertex: a vertex with two nonleaf children would already admit the embedding. Each remaining nonleaf tree is therefore a comb. Write a binary word for the side of each successive nonleaf child, omitting the terminal \(a\). Its number of internal vertices is \(1+|w|\).
+
+The comb order is the subsequence order. Entering the nonleaf child of the target skips its first letter; matching the two roots of nonterminal combs requires the same first letter and a match of the tails. The empty word represents \(a\), which embeds into every nonleaf comb. These rules prove both directions by induction.
+
+\section{Building the blocks}
+Choose \(000\) as the second comb, and append blocks with respectively \(k=2,1,0\) zeroes. Earlier blocks have more zeroes. Within a block the zeroes must match in order, so embedding is exactly coordinatewise comparison of the \(k+1\) intervening runs of ones.
+
+For vectors of dimension \(d\) with coordinate sum at most \(s+j\) at local index \(j\), construct a bad sequence of length \(L_d(s)\). In dimension one descend from \(s\) to zero. In dimension \(d+1\) decrease the first coordinate from \(s\) to zero, using the \(d\)-dimensional construction for each tail. Its successive initial allowances \(r_h\) give
+\[
+ L_1(s)=s+1,\quad r_0=0,\quad r_{h+1}=r_h+L_d(r_h)+1,\quad
+ L_{d+1}(s)=\sum_{h=0}^s L_d(r_h).
+\]
+The change of first coordinate excludes cross-block comparisons. In particular \(L_2(s)=2^{s+2}-s-3\). For internal-node control the initial sum allowance in a block starting at \(i\) is \(i+2-k\). At \(i=2\), \(L_3(2)=65531\) (the three inner allowances are \(0,2,14\)). The next length is \(L_2(65534)=2^{65536}-65537\); the final length is \(2^{65536}-1\). With the two initial trees these sum to \(2^{65537}-5\).
+
+\clearpage
+\section{Counting all nodes}
+A comb on \(w\) has \(2|w|+3\) total nodes. The first two trees have 7 and 9. At initial allowance nine the run sum is now bounded by \(\lfloor(9+i-3)/2\rfloor-k\). Define \(A_1(s,e)=s+1\), where \(e=i\bmod2\). At the next dimension initialise \(J=0\); for \(h=0,\ldots,s\) perform
+\[
+ J\gets J+A_d\bigl(h+\lfloor(e+J)/2\rfloor,(e+J)\bmod2\bigr).
+\]
+The result is \(A_{d+1}(s,e)\). Indeed the first coordinate has fallen by \(h\) and exactly \(\lfloor(e+J)/2\rfloor\) additional capacity has accumulated. The three block starts are \(2,39,47415\); the corresponding lengths are \(37,47376,23711\). Including the first two trees gives \(71126\). Both conclusions are construction bounds.
+
+\sources
+\cao{sec.~20.18}
+\sourceentry{https://cage.ugent.be/~weierman/CIE2006.pdf}{A. Weiermann, binary-tree order and internal-node norm, p.~7.}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/24-btree}{Computational companion and finite checks.}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage{notes}
+\begin{document}
+\paper{16}{Exact finite pigeonhole density and its extremal partitions}{Exact finite pigeonhole density and its extremal partitions}{Pigeonhole density}
+\begin{summary}
+A deterministic scan decides iterated pigeonhole density on any finite set of positive integers. It gives an exact recurrence for the interval endpoint, including \(\mathrm{PHP}(3,3)\), and identifies the unique maximal bad partition up to color names for the identity parameter.
+\end{summary}
+
+\section{Density and the threshold}
+Fix a nondecreasing positive integer function \(f\). A nonempty \(X\) is 0-dense if \(|X|\ge\max(f(\min X),3)\). It is \((r+1)\)-dense if every coloring into \(f(\min X)\) colors admits a monochromatic \(r\)-dense subset. The empty set is never dense. Density passes to supersets: restrict a coloring and allow unused colors, using monotonicity of \(f\) and induction in the rank. Thus failure is equivalent to a partition into at most \(f(\min X)\) nonempty failing children, continuing recursively to leaves of size at most \(\max(f(\min X),3)-1\).
+
+Let \(x_0<x_1<\cdots\) be the available labels. Write \(g_r(i)=f(x_i)\) for \(r>0\), \(g_0(i)=\max(f(x_i),3)-1\). Define
+\[
+ A_{-1}(i)=i+1,\qquad A_r(i)=A_{r-1}^{\circ g_r(i)}(i).
+\]
+Each \(A_r\) strictly increases and exceeds its input. The first \(N\) labels are \(n\)-dense exactly when \(N>A_n(0)\).
+
+\begin{proof}
+Scan a failing partition tree in label order. Opening a rank-\(r\) slot at its first label \(x_i\) creates \(g_r(i)\) slots of rank \(r-1\); rank \(-1\) consumes one label. Unused child capacity is retained as slack. For the multiset of slots, sorted \(r_1\le\cdots\le r_m\), take the potential
+\(\Phi=A_{r_m}\circ\cdots\circ A_{r_1}(i)\). Consumption leaves it unchanged. At an opening let \(L\) compose slots strictly below the chosen rank and \(H\) the others apart from the chosen slot, in sorted order. The old potential is \(H(A_r(L(i)))\). The new one is \(H(A_{r-1}^{\circ g_r(i)}(L(i)))\), which is no larger since \(g_r(i)\le g_r(L(i))\). This includes scans in which children interleave. Thus \(N\le A_n(0)\). Conversely recursively filling each node to capacity in consecutive blocks makes a failing prefix of length \(A_n(0)\). Shorter prefixes fail by heredity.
+\end{proof}
+For a finite input extend the labels arbitrarily; a scan stopped at the end of the given array gives the same decision. At each entry fix its branching count before advancing the cursor. The truncated scan visits at most \(O((n+1)N)\) occupied nodes and labels.
+
+\section{Equality and the three-color endpoint}
+Equality requires all capacities filled and \(g_r(i)=g_r(L(i))\) at each opening: \(H\) is strictly increasing and every extra iteration increases its input. These conditions are also sufficient. When \(f(x)=x\), an opening with any lower slot outstanding loses strictly, except possibly at a rank-zero opening at labels 1 or 2. If the first label is 1 the initial descent has a single child at every positive rank; its sole leaf has capacity two. With first label at least 2, subsequent node minima are at least 3, where \(g_0\) increases strictly. Thus every opened child must be completed before the next is opened. All extremal trees are the same unordered partition into consecutive index blocks. For constant \(f=k\) the distinction matters: writing \(b=\max(k,3)-1\) and \(N=bk^n\), the number of unordered full partitions is \(N!/((b!)^{k^n}(k!)^{\sum_{i<n} k^i})\), by permuting labels among leaf positions.
+
+For \(f(x)=x,\ x_i=a+i\), the least closed dense endpoint is \(P_n(a)\), where
+\[
+ P_0(a)=a+\max(a,3)-1,\qquad P_{n+1}(a)=P_n^{\circ a}(a).
+\]
+Indeed \(A_n(i)=P_n(a+i)-a\). For \(t\ge3\) write \(F(t)=P_1(t)=1+(t-1)2^t\); put \(Q=P_2(3)=1+2^{2097174}\), \(R=F^{\circ Q}(Q)\). Then \(B=\mathrm{PHP}(3,3)=F^{\circ R}(R)\) exactly. The three extremal classes on \([3,B-1]\) are \([3,Q-1],[Q,R-1],[R,B-1]\), giving precisely six named top-level colorings. If \(H(1)=2,\ H(h+1)=2^{H(h)}\), one also has \(H(Q+R+5)<B<H(Q+R+6)\): \(H(5)+1\le Q\le H(6)/4\) and \(2^t\le F(t)<2^{2t}\) carry \(H(j)+1\le t\le H(j+1)/4\) into the next such band.
+
+De Smet and Weiermann's Definitions 1--2 specify this density and their Lemma 2 already gives a lower estimate by consecutive blocks. The potential supplies the matching bound for arbitrary interleavings and its equality conditions. No priority claim is made.
+
+\sources
+\cao{sec.~19.11}
+\sourceentry{https://backoffice.biblio.ugent.be/download/4661326/4661327}{M. De Smet and A. Weiermann, \emph{Phase transitions related to the pigeonhole principle} (2014), Definitions 1--2 and Lemma 2.}
+\sourceentry{https://backoffice.biblio.ugent.be/download/1230584/4335572}{M. De Smet, \emph{Unprovability and Phase Transitions in Ramsey Theory}, sec.~2.2 (2011).}
+\sourceentry{https://github.com/EgoFakeFantasy/finite-combinatorics-manuscripts/tree/main/code/16-php33}{Computational companion and finite checks.}
+\end{document}
