@@ -1,6 +1,8 @@
 # PNS(4)=12681：四项有限多项式移位序列的精确末项
 
-日期：2026-12-07。采用《大数理论》2026-08-30版§20.30的Limited版本，输入域为整数闭盒。
+日期：2026-12-07；来源口径更正：2026-12-11。采用曹知秋《大数理论》2026-08-30 版 §20.30 的 Limited 版本：输入域为整数闭盒，目标集按数列下标取项。
+
+**版本更正：12,681 仅为讲义版的精确值，不是 Friedman 原帖版。** [FOM 179](https://fomarchive.ugent.be/2003-June/006781.html) 的目标窗口是连续整数区间。对本文四元组，在原帖的 i=3 条件下，令四个坐标都等于 12673+2z₁²。系数和次数不超过 x₃=12674，z₁=1 时取值 12675，落在前件区间；但取不到后件区间 [12676,12680] 内的值。因此这个四元组不是原帖版见证。下文证明与复算只涉及讲义版。
 
 **定理。** \(\operatorname{PNS}(4)=12681\)。一个达到最小末项的合法四元组是\((1,11414,12674,12681)\)。下界由显式仿射障碍和完整区间证书证明；上界覆盖全部允许的仿射映射。
 
@@ -10,7 +12,7 @@
 
 ## PNS(4)≥12681：显式仿射障碍与有限覆盖证明
 
-本节采用《大数理论》2026-08-30，§20.30，定义20.85–20.86，印刷页824／PDF页844，以及Friedman FOM179更正版的 **Limited Polynomial Shift Sequence**。输入域严格为整数闭盒，不能替换成整个整数格。
+本节采用《大数理论》2026-08-30，§20.30，定义20.85–20.86，印刷页824／PDF页844的 **Limited Polynomial Shift Sequence**。输入域严格为整数闭盒，不能替换成整个整数格。
 
 设 
 
@@ -214,13 +216,13 @@ u=t+1260k<12680,\quad k\ge1.
 ### 来源
 
 1. 曹知秋：《大数理论》，2026-08-30，§20.30，定义20.85–20.86，印刷页824／PDF页844。
-2. Harvey Friedman, “179:Polynomial Shift Sequences/Correction”, 2003-06-15，Limited定义：<https://fomarchive.ugent.be/2003-June/006781.html>。
+2. Harvey Friedman, “179:Polynomial Shift Sequences/Correction”, 2003-06-15，供比较的原帖区间版：<https://fomarchive.ugent.be/2003-June/006781.html>。
 
 ---
 
 ## PNS(4) 的完整有限枚举上界：12681
 
-版本：2026-12-07。本文承接《大数理论》2026-08-30版§20.30、定义20.85–20.86及 Friedman FOM179 的 Limited Polynomial Shift Sequence 定义。
+版本：2026-12-07。本文承接《大数理论》2026-08-30版§20.30、定义20.85–20.86的按下标取项版本，不采用 Friedman FOM 179 的连续区间窗口。
 
 ### 1. 结论
 
@@ -465,7 +467,7 @@ g++ -std=c++17 -O3 -Wall -Wextra crosscheck_small_boxes.cpp -o crosscheck_small_
 
 ### 来源与新颖性口径
 
-原始定义：Harvey Friedman, “179: Polynomial Shift Sequences/Correction”, 2003-06-15，<https://fomarchive.ugent.be/2003-June/006781.html>。本次工作严格使用其中Limited版本。
+对照来源：Harvey Friedman, “179: Polynomial Shift Sequences/Correction”, 2003-06-15，<https://fomarchive.ugent.be/2003-June/006781.html>。原帖的 Limited 窗口用连续整数区间，与本文讲义口径不同。
 
 本文验证一个具体数值及构造。一般存在性、函数增长率及文献中未列小值，均不是历史未解地位或首次发表优先权的证明；这些判断与本有限枚举的数学正确性分开。
 
