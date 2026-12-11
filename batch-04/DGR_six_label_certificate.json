@@ -1,0 +1,30 @@
+{
+  "n_vertices": 6,
+  "zero_vertex_sets": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    12,
+    19,
+    21,
+    22,
+    25,
+    26,
+    28,
+    35,
+    37,
+    38,
+    41,
+    42,
+    44,
+    49,
+    50,
+    52,
+    56
+  ],
+  "weight_rule": "0 iff |V| = 1+floor(max(V)/2); 1 otherwise",
+  "encoding": "mask=sum(2**v for v in V), labels 0..n-1"
+}

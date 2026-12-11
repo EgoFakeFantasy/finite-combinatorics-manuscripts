@@ -2,6 +2,8 @@
 
 [中文说明](README.zh-CN.md)
 
+[Batch 4 (31–40): ten exact results, proof notes, and replay tools](batch-04/). Problems 41–50 have no numbered completed entries yet.
+
 Thirty English manuscripts on finite combinatorics and large numbers. Each title opens a PDF. The table links the editable LaTeX, Chinese text and computational evidence for each paper.
 
 | No. | English manuscript (PDF) | Main result | Supporting files |

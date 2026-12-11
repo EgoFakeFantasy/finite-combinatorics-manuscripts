@@ -1,0 +1,1291 @@
+{
+  "status": "PASS",
+  "scope": "Finite template support, edge-coherence, branch and competitor checks; not an enumeration of weight functions.",
+  "n_labels": 7,
+  "inclusive_endpoint_under_the_hand_proof": 6,
+  "support_Q_counts": {
+    "r1": 119,
+    "r2": 348,
+    "matching": 12
+  },
+  "explicit_template_instances": 5310,
+  "family_counts": {
+    "matching_3_4": 2,
+    "matching_3_5": 2,
+    "matching_4_5_equal": 8,
+    "matching_4_5_unequal": 8,
+    "matching_s6": 48,
+    "r1_s2_one_023": 1,
+    "r1_s2_vertex_cover_reduction": 2,
+    "r1_s2_zero_023": 1,
+    "r1_single2_one_matching_bit": 3712,
+    "r1_single2_one_no_T_extension_schema": 632,
+    "r1_single2_one_opposite_bit": 464,
+    "r1_zero_single2_s3": 12,
+    "r1_zero_single2_s4": 32,
+    "r1_zero_single2_s5": 80,
+    "r1_zero_single2_s6": 192,
+    "r2_s3": 48,
+    "r2_s4": 128,
+    "r2_s5": 320,
+    "r2_s6": 252
+  },
+  "history_pair_comparisons": 63386,
+  "shared_edge_equality_comparisons": 7952,
+  "maximum_template_terms": 7,
+  "canonical_explicit_instance_stream_sha256": "216f2c8e5b78a79d638ffd543a260754fb8599457048817943d08f51ec5b1ab8",
+  "checks": {
+    "one_new_label_per_term_and_strict_order": true,
+    "zero_pair_support_in_Q": true,
+    "claimed_independent_triples_independent_of_Q": true,
+    "all_common_edges_checked_against_explicit_bit_equalities": true,
+    "all_r1_zero_single2_templates_introduce_all_labels": true,
+    "r1_no_T012_third_step_all_nine_competitors_checked": true,
+    "no_unintroduced_environment_label_used": true,
+    "displayed_terms_after_step_three_have_weight_zero": true,
+    "all_matching_anchor_bit_cases_enumerated": true,
+    "all_r1_nonempty_available_anchor_bit_sets_enumerated": true,
+    "SAT_dependency": false
+  },
+  "hand_proof_dependencies": [
+    "Reduction to exactly two zero-pair head labels.",
+    "Every Q-independent triple has a zero graph unless three singleton terms already succeed.",
+    "For heads r>=3 a bad weight forces the stated matching Q.",
+    "The r=1 no-compatible-zero-T012 branch forces a successful pair extension.",
+    "An arbitrary minimal filler exists because the finite candidate set contains a singleton.",
+    "The six-clean-label lemma handles the two vertex-cover reductions."
+  ],
+  "one_example_per_family": {
+    "r2_s3": {
+      "family": "r2_s3",
+      "Q": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            3,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "u2": 0,
+        "us": 0
+      }
+    },
+    "r2_s4": {
+      "family": "r2_s4",
+      "Q": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "u2": 0,
+        "us": 0
+      }
+    },
+    "r2_s5": {
+      "family": "r2_s5",
+      "Q": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            4,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "u2": 0,
+        "us": 0
+      }
+    },
+    "r2_s6": {
+      "family": "r2_s6",
+      "Q": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            4,
+            5
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "u2": 0,
+        "us": null
+      }
+    },
+    "matching_3_4": {
+      "family": "matching_3_4",
+      "Q": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {}
+    },
+    "matching_3_5": {
+      "family": "matching_3_5",
+      "Q": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {}
+    },
+    "matching_s6": {
+      "family": "matching_s6",
+      "Q": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            4,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [
+        [
+          2,
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          3,
+          [
+            0,
+            1
+          ],
+          0
+        ]
+      ],
+      "parameters": {
+        "r": 3,
+        "bits": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "matching_4_5_equal": {
+      "family": "matching_4_5_equal",
+      "Q": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            3,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [
+        [
+          2,
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          3,
+          [
+            0,
+            1
+          ],
+          0
+        ]
+      ],
+      "parameters": {
+        "e2": 0,
+        "e3": 0,
+        "e6": 0
+      }
+    },
+    "matching_4_5_unequal": {
+      "family": "matching_4_5_unequal",
+      "Q": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            1
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            1,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [
+        [
+          2,
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          5,
+          [
+            0,
+            1
+          ],
+          0
+        ]
+      ],
+      "parameters": {
+        "e2": 0,
+        "e3": 1,
+        "e6": 0
+      }
+    },
+    "r1_s2_zero_023": {
+      "family": "r1_s2_zero_023",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "assumed_zero_triple",
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            4,
+            5
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {}
+    },
+    "r1_s2_one_023": {
+      "family": "r1_s2_one_023",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            3,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            3,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {}
+    },
+    "r1_zero_single2_s3": {
+      "family": "r1_zero_single2_s3",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "zero_single",
+          [
+            2
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "us": 0,
+        "c": 4,
+        "d": 5,
+        "e": 6
+      }
+    },
+    "r1_single2_one_matching_bit": {
+      "family": "r1_single2_one_matching_bit",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "assumed_zero_triple",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            1,
+            4,
+            5
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [
+        [
+          1,
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          2,
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          2,
+          [
+            0,
+            2
+          ],
+          0
+        ],
+        [
+          3,
+          [
+            0,
+            2
+          ],
+          0
+        ]
+      ],
+      "parameters": {
+        "epsilon": 0,
+        "alpha": 0,
+        "Cbits": [
+          0
+        ],
+        "Dbits": [
+          0
+        ]
+      }
+    },
+    "r1_single2_one_opposite_bit": {
+      "family": "r1_single2_one_opposite_bit",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "minimal_single",
+          [
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [
+        [
+          2,
+          [
+            0,
+            2
+          ],
+          1
+        ],
+        [
+          3,
+          [
+            0,
+            2
+          ],
+          1
+        ]
+      ],
+      "parameters": {
+        "epsilon": 0,
+        "alpha": 0,
+        "Cbits": [
+          1
+        ],
+        "Dbits": [
+          1
+        ]
+      }
+    },
+    "r1_zero_single2_s4": {
+      "family": "r1_zero_single2_s4",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "zero_single",
+          [
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            3,
+            5,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "us": 0,
+        "c": 3,
+        "d": 5,
+        "e": 6
+      }
+    },
+    "r1_zero_single2_s5": {
+      "family": "r1_zero_single2_s5",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "zero_single",
+          [
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            5
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            3,
+            4,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "us": 0,
+        "c": 3,
+        "d": 4,
+        "e": 6
+      }
+    },
+    "r1_zero_single2_s6": {
+      "family": "r1_zero_single2_s6",
+      "Q": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "terms": [
+        [
+          "first",
+          [
+            0
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "zero_single",
+          [
+            2
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        [
+          "independent_zero_triple",
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "zero_pair",
+          [
+            0,
+            6
+          ]
+        ]
+      ],
+      "fixed_common_edge_bits": [],
+      "parameters": {
+        "us": 0,
+        "c": 3,
+        "d": 4,
+        "e": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "result": "regHT(5)=16",
+  "domain": "H subset of [0,m]",
+  "zero_allowed": true,
+  "apartness": false,
+  "sum_bound_imposed": false,
+  "lower_color_one_set": [
+    4,
+    8,
+    12,
+    20,
+    24,
+    28,
+    32,
+    36
+  ],
+  "mod4_lemma_four_sets": 495,
+  "lower_five_sets": 4368,
+  "homogeneous_counts_by_cardinality": {
+    "1": 16,
+    "2": 82,
+    "3": 142,
+    "4": 61,
+    "5": 0
+  },
+  "upper_witnesses": [
+    [
+      0,
+      1,
+      5,
+      9,
+      12
+    ],
+    [
+      0,
+      1,
+      5,
+      9,
+      13
+    ],
+    [
+      1,
+      5,
+      9,
+      12,
+      16
+    ]
+  ],
+  "upper_symbolic_requirements": [
+    [
+      [
+        0,
+        12
+      ]
+    ],
+    [
+      [
+        0,
+        28
+      ]
+    ],
+    [
+      [
+        12,
+        28
+      ]
+    ]
+  ]
+}

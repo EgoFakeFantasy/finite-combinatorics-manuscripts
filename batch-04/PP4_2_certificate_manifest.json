@@ -1,0 +1,26 @@
+{
+  "status": "GENERATED",
+  "target": "PP4(2)=8 under max-norm bounded fibers and strict endpoint",
+  "format": "PP4CERT1, little-endian u32 M,N,row_count,quadruple_count; row_count u32 canonical P1 ids; row-major byte witness indices",
+  "coefficient_order": [
+    "1",
+    "x",
+    "y",
+    "x^2",
+    "xy",
+    "y^2"
+  ],
+  "polynomial_id": "sum((c_j+2)*5**j for j=0..5)",
+  "vertex_max": 7,
+  "strict_endpoint": 8,
+  "coordinate_polynomial_count": 15625,
+  "first_coordinate_representatives": 2350,
+  "representative_map_count": 36718750,
+  "all_ordered_maps_covered": 244140625,
+  "quadruple_order": "lexicographic combinations of [1,2,3,4,5,6,7], length 4, 0-based",
+  "quadruple_count": 35,
+  "uncompressed_bytes": 36728174,
+  "compressed_bytes": 3482810,
+  "sha256_uncompressed": "54f61f9b48435d28ef38130238002c895b26f6e058e36cbfe5e31924eb136b0f",
+  "sha256_zlib": "eff96d7c50aaf6d3ae9b8a938f14b98ee82b576298d4675d651aa290e2b0c7c1"
+}

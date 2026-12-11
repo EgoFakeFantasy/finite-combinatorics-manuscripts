@@ -1,0 +1,7 @@
+{
+"status":"PASS","good_tuple":[1,11414,12674,12681],
+"canonical_matrices":135751,"affine_representatives":10995831,"true_antecedents":1216176,
+"matrix_rank_counts":{"0":1,"1":160,"2":5922,"3":56888,"4":72780},
+"true_antecedents_by_rank":{"1":12,"2":3333,"3":191703,"4":1021128},
+"max_returned_consequent_norm":12681,"worst_A":[[0,0,0,1],[0,0,0,1],[0,0,0,1],[0,1,1,-1]],"worst_b":[-1,-1,-1,-1],"worst_t_preimage":[0,12681,10149,11415],"worst_u_preimage":[0,12681,12669,12675]
+}

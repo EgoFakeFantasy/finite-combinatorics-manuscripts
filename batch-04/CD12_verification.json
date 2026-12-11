@@ -1,0 +1,283 @@
+{
+  "result": "CD(1,2)=6",
+  "status": "PASS",
+  "domain": "unordered two-element subsets, no loops",
+  "zero_density": "cardinality > minimum label",
+  "strict_canonical": "colour equality iff equality of selected coordinates",
+  "weak_canonical": "constant, injective, or dependence on one coordinate",
+  "intervals": [
+    {
+      "endpoint": 2,
+      "ground": [
+        2
+      ],
+      "edges": [],
+      "edge_count": 0,
+      "colour_equivalence_classes": 1,
+      "strict_bad_count": 1,
+      "weak_bad_count": 1,
+      "strict_bad_examples": [
+        []
+      ],
+      "weak_bad_examples": [
+        []
+      ],
+      "strict_first_witness_sizes": {},
+      "weak_first_witness_sizes": {},
+      "classifications_sha256": "efb70b525a20a3370cba26907c9cf7ba04129b9ec05a5474f6419794ef91e248"
+    },
+    {
+      "endpoint": 3,
+      "ground": [
+        2,
+        3
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ]
+      ],
+      "edge_count": 1,
+      "colour_equivalence_classes": 1,
+      "strict_bad_count": 1,
+      "weak_bad_count": 1,
+      "strict_bad_examples": [
+        [
+          0
+        ]
+      ],
+      "weak_bad_examples": [
+        [
+          0
+        ]
+      ],
+      "strict_first_witness_sizes": {},
+      "weak_first_witness_sizes": {},
+      "classifications_sha256": "9d8849fa0dd7848cbb1d75281ba4060772fef64f397905706fd525e3b323f761"
+    },
+    {
+      "endpoint": 4,
+      "ground": [
+        2,
+        3,
+        4
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "edge_count": 3,
+      "colour_equivalence_classes": 5,
+      "strict_bad_count": 1,
+      "weak_bad_count": 1,
+      "strict_bad_examples": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "weak_bad_examples": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "strict_first_witness_sizes": {
+        "3": 4
+      },
+      "weak_first_witness_sizes": {
+        "3": 4
+      },
+      "classifications_sha256": "b85eecdd9602b18ffa8521c0da3f60d9738f55a1c1a60eab98e4f0b42ead2e90"
+    },
+    {
+      "endpoint": 5,
+      "ground": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "edge_count": 6,
+      "colour_equivalence_classes": 203,
+      "strict_bad_count": 1,
+      "weak_bad_count": 1,
+      "strict_bad_examples": [
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "weak_bad_examples": [
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "strict_first_witness_sizes": {
+        "3": 202
+      },
+      "weak_first_witness_sizes": {
+        "3": 202
+      },
+      "classifications_sha256": "f8790a0214721363da1f26bdf5a72655c60d1de09311843d97d9ad1fb6296e11"
+    },
+    {
+      "endpoint": 6,
+      "ground": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "edge_count": 10,
+      "colour_equivalence_classes": 115975,
+      "strict_bad_count": 0,
+      "weak_bad_count": 0,
+      "strict_bad_examples": [],
+      "weak_bad_examples": [],
+      "strict_first_witness_sizes": {
+        "3": 115974,
+        "4": 1
+      },
+      "weak_first_witness_sizes": {
+        "3": 115974,
+        "4": 1
+      },
+      "classifications_sha256": "abb1ffac8fe36ccaa669437e9b620c210e73524011627bcfadfedfd7ea6ec044"
+    }
+  ],
+  "lower_certificate": {
+    "ground": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "edges": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "colours": [
+      0,
+      1,
+      2,
+      0,
+      0,
+      1
+    ]
+  },
+  "historical_novelty": "not certified by this mathematical verification"
+}
